@@ -16,7 +16,7 @@
 .mini_player {
     cursor: pointer;
     position: fixed;
-    bottom: 75px;
+    bottom: 85px;
     z-index: 3;
     background: rgba(119, 72, 1, 0.9);
     padding: 5px;
