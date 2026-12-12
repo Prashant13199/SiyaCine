@@ -185,7 +185,7 @@ export default function SingleCategory({ scrollTop }) {
         <title>Siyacine{name ? ` - ${name}` : ''}</title>
       </Helmet>
       {!loading ? <div className='singlecategory'>
-        {category === 'discover' || category === "provider" || category === "language" && <Genres
+        {(category === 'discover' || category === 'provider' || category === "language") && <Genres
           type={type}
           selectedGenres={selectedGenres}
           setSelectedGenres={setSelectedGenres}
