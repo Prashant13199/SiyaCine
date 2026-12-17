@@ -18,7 +18,6 @@
     "embla-carousel-class-names": "^8.6.0",
     "embla-carousel-react": "^8.6.0",
     "firebase": "^9.10.0",
-    "netlify-cli": "^17.33.3",
     "react": "^18.2.0",
     "react-bootstrap": "^2.7.4",
     "react-dom": "^18.2.0",
