@@ -509,7 +509,7 @@ export default function SingleContentPage({ scrollTop }) {
                 <Dropdown.Item style={{ backgroundColor: theme.palette.action.disabledBackground }} className={server === 2 ? 'server_btn_selected' : 'server_btn'} onClick={() => setServer(2)}>Server 2</Dropdown.Item>
                 <Dropdown.Item style={{ backgroundColor: theme.palette.action.disabledBackground }} className={server === 3 ? 'server_btn_selected' : 'server_btn'} onClick={() => setServer(3)}>Server 3</Dropdown.Item>
                 <Dropdown.Item style={{ backgroundColor: theme.palette.action.disabledBackground }} className={server === 4 ? 'server_btn_selected' : 'server_btn'} onClick={() => setServer(4)}>Server 4</Dropdown.Item>
-                <Dropdown.Item style={{ backgroundColor: theme.palette.action.disabledBackground }} className={server === 4 ? 'server_btn_selected' : 'server_btn'} onClick={() => setServer(5)}>Server 5</Dropdown.Item>
+                <Dropdown.Item style={{ backgroundColor: theme.palette.action.disabledBackground }} className={server === 5 ? 'server_btn_selected' : 'server_btn'} onClick={() => setServer(5)}>Server 5</Dropdown.Item>
               </Dropdown.Menu>
             </Dropdown>
           </div>
