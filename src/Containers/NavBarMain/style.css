@@ -82,15 +82,15 @@
     transform: translateX(0px);
 }
 
-.slide-to-movies {
+.slide-to-discover {
     transform: translateX(100px);
 }
 
-.slide-to-tvs {
+.slide-to-search {
     transform: translateX(200px);
 }
 
-.slide-to-search {
+.slide-to-feed {
     transform: translateX(300px);
 }
 
@@ -151,15 +151,15 @@
         transform: translateX(0px);
     }
 
-    .slide-to-movies {
+    .slide-to-discover {
         transform: translateX(70px);
     }
 
-    .slide-to-tvs {
+    .slide-to-search {
         transform: translateX(140px);
     }
 
-    .slide-to-search {
+    .slide-to-feed {
         transform: translateX(210px);
     }
 

@@ -1,0 +1,10 @@
+.feed {
+    max-width: 600px;
+    margin: auto;
+}
+
+@media only screen and (max-width: 660px) {
+    .feed {
+        max-width: 100%;
+    }
+}

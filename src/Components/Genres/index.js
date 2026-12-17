@@ -17,7 +17,7 @@ export default function Genres({
     return () => {
       setGenres({});
     };
-  }, []);
+  }, [type]);
 
   const handleAdd = (genre) => {
     selectedGenres?.length > 0 ? setSelectedGenres([...selectedGenres, genre]) : setSelectedGenres([genre]);

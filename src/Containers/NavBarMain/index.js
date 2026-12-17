@@ -15,8 +15,8 @@ import useFetchUserDetails from '../../hooks/useFetchUserDetails';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import Notification from '../../Components/Notification/Notification';
 import HomeIcon from '@mui/icons-material/Home';
-import MovieIcon from '@mui/icons-material/Movie';
-import TvIcon from '@mui/icons-material/Tv';
+import FeedIcon from '@mui/icons-material/Feed';
+import PublicIcon from '@mui/icons-material/Public';
 import { capitalizeWords } from '../../Services/utlitities';
 
 export default function NavBarMain({ top, scrollTop }) {
@@ -107,10 +107,10 @@ export default function NavBarMain({ top, scrollTop }) {
       setRouteName(capitalizeWords(location.pathname.split('/')[4]))
     } else if (location.pathname?.includes('/language')) {
       setRouteName(location.pathname.split('/')[4])
-    } else if (location.pathname?.includes('/movie')) {
-      setRouteName('Discover Movie')
-    } else if (location.pathname?.includes('/tv')) {
-      setRouteName('Discover TV')
+    } else if (location.pathname?.includes('/discover')) {
+      setRouteName('Discover')
+    } else if (location.pathname?.includes('/feed')) {
+      setRouteName('Feed')
     } else if (location.pathname?.includes('/search')) {
       setRouteName('Search')
     } else {
@@ -172,8 +172,8 @@ export default function NavBarMain({ top, scrollTop }) {
       <Navbar className='navbar_back' fixed='bottom'>
         <div className={`${location.pathname === '/' && 'slider slide-to-home' ||
           location.pathname === '/search' && 'slider slide-to-search' ||
-          location.pathname === '/movies' && 'slider slide-to-movies' ||
-          location.pathname === '/tv' && 'slider slide-to-tvs' ||
+          location.pathname === '/feed' && 'slider slide-to-feed' ||
+          location.pathname === '/discover' && 'slider slide-to-discover' ||
           location.pathname === '/profile' && 'slider slide-to-profile'}`
         }></div>
 
@@ -181,18 +181,18 @@ export default function NavBarMain({ top, scrollTop }) {
           <HomeIcon className='nav_icon' />
           Home
         </NavLink>
-        <NavLink onClick={scrollTop} to='/movies' activeClassName="navlinkActive" className="navlink" exact={true} >
-          <MovieIcon className='nav_icon' />
-          Movie
-        </NavLink>
-        <NavLink onClick={scrollTop} to='/tv' activeClassName="navlinkActive" className="navlink" exact={true} >
-          <TvIcon className='nav_icon' />
-          TV
+        <NavLink onClick={scrollTop} to='/discover' activeClassName="navlinkActive" className="navlink" exact={true} >
+          <PublicIcon className='nav_icon' />
+          Discover
         </NavLink>
         <NavLink onClick={scrollTop} to='/search' activeClassName="navlinkActive" className="navlink" exact={true}>
           <SearchIcon className='nav_icon' />
           Search
         </NavLink>
+        {auth?.currentUser?.uid && <NavLink onClick={scrollTop} to='/feed' activeClassName="navlinkActive" className="navlink" exact={true} >
+          <FeedIcon className='nav_icon' />
+          Feed
+        </NavLink>}
         {auth?.currentUser?.uid && <NavLink className="navlink" exact={true} onClick={scrollTop} to='/profile' activeClassName="navlinkActive">
           <img alt="" src={currentPhoto ?? `https://api.dicebear.com/8.x/fun-emoji/svg?seed=loading?size=96`} className={'navbar__img'} />
           You

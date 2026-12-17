@@ -10,6 +10,14 @@ export default function useFetchDBData(uid, data) {
             database.ref(`/Users/${uid}/${data}`).once('value', snapshot => {
                 setContent(snapshot.val())
             })
+        } else if (data === "feeds") {
+            database.ref(`/Feeds`).once('value', snapshot => {
+                let arr = []
+                snapshot?.forEach((snap) => {
+                    arr.push(snap.val())
+                })
+                setContent(arr)
+            })
         } else {
             database.ref(`/Users/${uid}/${data}`).orderByChild('timestamp').once('value', snapshot => {
                 let arr = []

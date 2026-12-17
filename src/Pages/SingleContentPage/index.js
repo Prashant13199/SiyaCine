@@ -33,16 +33,19 @@ import { getCurrentDate, timeConvert } from '../../Services/time';
 import Trailers from '../../Containers/Trailers/Trailers';
 import PlayArrowIcon from '@mui/icons-material/PlayArrow';
 import useFetchPremium from '../../hooks/useFetchPremium';
-import { getTimeLeft, getUsername } from '../../Services/utlitities';
+import { getTimeLeft, getUsername, makeid } from '../../Services/utlitities';
 import useFetchUsers from '../../hooks/useFetchUsers';
 import ShareUser from '../../Components/ShareUser';
 import TimelineIcon from '@mui/icons-material/Timeline';
 import { useLayoutEffect } from 'react';
+import PostAddIcon from '@mui/icons-material/PostAdd';
 
 export default function SingleContentPage({ scrollTop }) {
 
   const { id, type } = useParams()
+  const username = getUsername(auth?.currentUser?.uid)
   const [data, setData] = useState([])
+  const [caption, setCaption] = useState('')
   const [watchprovider, setWatchProvider] = useState({})
   const [credit, setCredit] = useState([])
   const [director, setDirector] = useState([])
@@ -61,6 +64,7 @@ export default function SingleContentPage({ scrollTop }) {
   const [message, setMessage] = useState('')
   const [show3, setShow3] = useState(false);
   const [show4, setShow4] = useState(false);
+  const [show5, setShow5] = useState(false);
   const theme = useTheme()
   const [snackBar, setSnackBar] = useState(false)
   const [review, setReview] = useState('')
@@ -88,6 +92,8 @@ export default function SingleContentPage({ scrollTop }) {
     setShow4(true)
     handleWatching2()
   }
+  const handleClose5 = () => setShow5(false);
+  const handleShow5 = () => setShow5(true);
 
   const updateProgress = (progress, duration, update) => {
     if (progress && duration) {
@@ -362,6 +368,27 @@ export default function SingleContentPage({ scrollTop }) {
     }
   }
 
+  const addPost = () => {
+    const feedid = makeid(10);
+    database.ref(`Feeds/${feedid}`).set({
+      id: feedid,
+      name: username,
+      uid: auth?.currentUser?.uid,
+      photo: `https://image.tmdb.org/t/p/original/${data.poster_path}`,
+      caption: caption,
+      timestamp: Date.now(),
+      type: type,
+      pid: id,
+      title: data.name || data.title || data.original_name
+    }).then(() => {
+      setMessage('Added to feed')
+      setCaption('')
+      handleClose5()
+      setSnackBar(true)
+    })
+      .catch((e) => console.log(e))
+  }
+
   const handleWatching = () => {
     if (!watching) {
       database.ref(`/Users/${auth?.currentUser?.uid}/watching/${id}`).set({
@@ -467,7 +494,7 @@ export default function SingleContentPage({ scrollTop }) {
             <TextField
               fullWidth
               id="standard-multiline-static"
-              label="Add you review"
+              label="Add your review"
               multiline
               rows={5}
               variant="standard"
@@ -524,6 +551,26 @@ export default function SingleContentPage({ scrollTop }) {
           </div>
         </Modal.Body>
       </Modal >
+      <Modal show={show5} onHide={handleClose5} centered>
+        <Modal.Body>
+          <IconButton onClick={() => handleClose5()} style={{ position: 'absolute', top: 0, right: 0 }}><CloseIcon style={{ color: 'red' }} /></IconButton>
+          <div style={{ margin: '10px 0px' }}>
+            <TextField
+              fullWidth
+              id="standard-multiline-static"
+              label="Add your caption"
+              multiline
+              rows={3}
+              variant="standard"
+              color='warning'
+              value={caption}
+              onChange={(e) => setCaption(e.target.value)}
+              placeholder='Start typing here...'
+            />
+          </div>
+          <Button fullWidth color='warning' variant="contained" onClick={() => addPost()}>Post</Button>
+        </Modal.Body>
+      </Modal>
       <Snackbar
         anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
         open={snackBar}
@@ -645,6 +692,14 @@ export default function SingleContentPage({ scrollTop }) {
                             <div className='iconText'>Watch on</div>
                           </div>
                         </Tooltip>}
+                        <Tooltip title="Post">
+                          <div className='iconBox'>
+                            <IconButton style={{ backgroundColor: theme.palette.action.disabledBackground }} onClick={() => handleShow5()}>
+                              <PostAddIcon />
+                            </IconButton>
+                            <div className='iconText'>Post</div>
+                          </div>
+                        </Tooltip>
                       </>}
                     </div>
                   </div>

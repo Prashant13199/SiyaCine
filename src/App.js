@@ -2,8 +2,6 @@
 import './App.css';
 import { BrowserRouter, Route, Switch } from "react-router-dom";
 import Trending from './Pages/Trending';
-import Movies from './Pages/Movies';
-import TV from './Pages/TV';
 import NavBarMain from './Containers/NavBarMain';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import SingleContentPage from './Pages/SingleContentPage';
@@ -20,6 +18,8 @@ import { auth, database } from './firebase';
 import PlayerProvider from './Services/PlayerContext';
 import Player from './Containers/Player/Player';
 import RecommendProvider from './Services/RecommendContext';
+import Discover from './Pages/Discover';
+import Feed from './Pages/Feed';
 
 function App() {
 
@@ -93,11 +93,11 @@ function App() {
                 <Route path="/profile">
                   <Profile scrollTop={scrollTop} />
                 </Route>
-                <Route path="/movies">
-                  <Movies scrollTop={scrollTop} />
+                <Route path="/feed">
+                  <Feed scrollTop={scrollTop} />
                 </Route>
-                <Route path="/tv">
-                  <TV scrollTop={scrollTop} />
+                <Route path="/discover">
+                  <Discover scrollTop={scrollTop} />
                 </Route>
                 <Route path="/search">
                   <Search scrollTop={scrollTop} />
