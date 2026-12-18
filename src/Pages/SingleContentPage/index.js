@@ -368,27 +368,6 @@ export default function SingleContentPage({ scrollTop }) {
     }
   }
 
-  const addPost = () => {
-    const feedid = makeid(10);
-    database.ref(`Feeds/${feedid}`).set({
-      id: feedid,
-      name: username,
-      uid: auth?.currentUser?.uid,
-      photo: `https://image.tmdb.org/t/p/original/${data.poster_path}`,
-      caption: caption,
-      timestamp: Date.now(),
-      type: type,
-      pid: id,
-      title: data.name || data.title || data.original_name
-    }).then(() => {
-      setMessage('Added to feed')
-      setCaption('')
-      handleClose5()
-      setSnackBar(true)
-    })
-      .catch((e) => console.log(e))
-  }
-
   const handleWatching = () => {
     if (!watching) {
       database.ref(`/Users/${auth?.currentUser?.uid}/watching/${id}`).set({
@@ -455,6 +434,27 @@ export default function SingleContentPage({ scrollTop }) {
   const removeReview = () => {
     database.ref(`/Reviews/${id}/${auth?.currentUser?.uid}`).remove()
       .then(() => { })
+      .catch((e) => console.log(e))
+  }
+
+  const addFeed = () => {
+    const feedid = makeid(10);
+    database.ref(`Feeds/${feedid}`).set({
+      id: feedid,
+      name: username,
+      uid: auth?.currentUser?.uid,
+      photo: `https://image.tmdb.org/t/p/original/${data.poster_path}`,
+      caption: caption,
+      timestamp: Date.now(),
+      type: type,
+      pid: id,
+      title: data.name || data.title || data.original_name
+    }).then(() => {
+      setMessage('Added to feed')
+      setCaption('')
+      handleClose5()
+      setSnackBar(true)
+    })
       .catch((e) => console.log(e))
   }
 
@@ -568,7 +568,7 @@ export default function SingleContentPage({ scrollTop }) {
               placeholder='Start typing here...'
             />
           </div>
-          <Button fullWidth color='warning' variant="contained" onClick={() => addPost()}>Post</Button>
+          <Button fullWidth color='warning' variant="contained" onClick={() => addFeed()}>Submit</Button>
         </Modal.Body>
       </Modal>
       <Snackbar
@@ -692,12 +692,12 @@ export default function SingleContentPage({ scrollTop }) {
                             <div className='iconText'>Watch on</div>
                           </div>
                         </Tooltip>}
-                        <Tooltip title="Post">
+                        <Tooltip title="Add to Feed">
                           <div className='iconBox'>
                             <IconButton style={{ backgroundColor: theme.palette.action.disabledBackground }} onClick={() => handleShow5()}>
                               <PostAddIcon />
                             </IconButton>
-                            <div className='iconText'>Post</div>
+                            <div className='iconText'>Feed</div>
                           </div>
                         </Tooltip>
                       </>}

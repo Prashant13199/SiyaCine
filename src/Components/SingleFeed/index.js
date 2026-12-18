@@ -1,14 +1,14 @@
 import React from 'react'
 import './style.css'
 import useFetchUserDetails from '../../hooks/useFetchUserDetails'
-import ThumbUpOffAltIcon from '@mui/icons-material/ThumbUpOffAlt';
-import ThumbUpAltIcon from '@mui/icons-material/ThumbUpAlt';
-import InsertCommentIcon from '@mui/icons-material/InsertComment';
-import { IconButton } from '@mui/material';
+import { IconButton, Tooltip } from '@mui/material';
 import { timeDifference } from '../../Services/time';
 import { Link, useHistory } from 'react-router-dom';
 import { auth, database } from '../../firebase';
-import DeleteIcon from '@mui/icons-material/Delete';
+import { FiMessageCircle } from "react-icons/fi";
+import { RiDeleteBin7Line } from "react-icons/ri";
+import { GoHeart } from "react-icons/go";
+import { GoHeartFill } from "react-icons/go";
 
 export default function SingleFeed({ feed, refresh, setRefresh }) {
     const history = useHistory()
@@ -25,24 +25,36 @@ export default function SingleFeed({ feed, refresh, setRefresh }) {
                 <div className='feed_title'>
                     <img className='feed_user_img' src={photo} />
                     <div className='feed_title_right'>
-                        <div className='feed_user_name'>{username}</div>
-                        <div className='feed_time'>{timeDifference(new Date(), feed.timestamp)}</div>
+                        <span className='feed_user_name'>{username}</span>
+                        <span>&nbsp;&middot;&nbsp;</span>
+                        <span className='feed_time'>{timeDifference(new Date(), feed.timestamp)}</span>
                     </div>
                 </div>
             </Link>
-            <div className='feed_caption'>{feed.caption}</div>
             <img className='feed_photo' src={feed.photo} />
-            <div className='feed_ptitle' onClick={() => history.push(`/singlecontent/${feed.pid}/${feed.type}/${feed?.title}`)}>{feed.title}</div>
             <div className='feed_actions'>
-                <IconButton>
-                    <ThumbUpOffAltIcon />
-                </IconButton>
-                <IconButton>
-                    <InsertCommentIcon />
-                </IconButton>
-                {auth?.currentUser?.uid === feed.uid && <IconButton onClick={deletePost}>
-                    <DeleteIcon />
-                </IconButton>}
+                <div className='feed_actions_left'>
+                    <Tooltip title="Like" placement='top'>
+                        <IconButton>
+                            <GoHeart />
+                        </IconButton>
+                    </Tooltip>
+                    <Tooltip title="Comment" placement='top'>
+                        <IconButton>
+                            <FiMessageCircle />
+                        </IconButton>
+                    </Tooltip>
+                </div>
+                {auth?.currentUser?.uid === feed.uid &&
+                    <Tooltip title="Delete" placement='top'>
+                        <IconButton className='feed_delete' onClick={deletePost}>
+                            <RiDeleteBin7Line />
+                        </IconButton>
+                    </Tooltip>}
+            </div>
+            <div>
+                <span className='feed_ptitle' onClick={() => history.push(`/singlecontent/${feed.pid}/${feed.type}/${feed?.title}`)}>{feed.title}</span>
+                <span className='feed_caption'>{" "}{feed.caption}</span>
             </div>
         </div>
     )
