@@ -439,6 +439,7 @@ export default function SingleContentPage({ scrollTop }) {
 
   const addFeed = () => {
     const feedid = makeid(10);
+    handleClose5();
     database.ref(`Feeds/${feedid}`).set({
       id: feedid,
       name: username,
@@ -451,11 +452,9 @@ export default function SingleContentPage({ scrollTop }) {
       title: data.name || data.title || data.original_name
     }).then(() => {
       setMessage('Added to feed')
-      setCaption('')
-      handleClose5()
       setSnackBar(true)
-    })
-      .catch((e) => console.log(e))
+      setCaption('')
+    }).catch((e) => console.log(e))
   }
 
   return (

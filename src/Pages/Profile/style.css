@@ -1,7 +1,7 @@
 .profile_image {
     height: 300px;
     width: 300px;
-    border-radius: 20px;
+    border-radius: 50%;
     object-fit: cover;
 }
 

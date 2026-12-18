@@ -1,4 +1,7 @@
-import { database } from "../firebase"
+import React from 'react';
+import { database } from "../firebase";
+import { useLocation } from 'react-router-dom';
+
 export const getUsername = (id) => {
     let name = ""
     database.ref(`/Users/${id}`).on('value', snapshot => {
@@ -39,4 +42,20 @@ export function makeid(length) {
         result += characters.charAt(Math.floor(Math.random() * charactersLength));
     }
     return result;
+}
+
+export function addNotification(uid, id, text, poster) {
+    database.ref(`/Users/${uid}/notifications/${id}`).update({
+        timestamp: Date.now(),
+        byuid: uid,
+        id: id,
+        text: text,
+        poster: poster,
+        feed: true
+    }).catch((e) => console.log(e))
+}
+
+export function useQuery() {
+    const { search } = useLocation();
+    return React.useMemo(() => new URLSearchParams(search), [search]);
 }

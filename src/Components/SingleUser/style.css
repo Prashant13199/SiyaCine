@@ -1,0 +1,22 @@
+.single_user_pic {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.single_user_name {
+    font-weight: 600;
+    margin-left: 10px;
+    font-size: 18px;
+    color: white;
+}
+
+.single_user_name:hover {
+    color: rgb(255, 167, 38);
+}
+
+.single_user {
+    display: flex;
+    align-items: center;
+    margin: 15px;
+}

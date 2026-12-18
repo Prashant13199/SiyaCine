@@ -12,8 +12,6 @@ export default function Notification({ noti, handleClose }) {
     const connectID = [auth?.currentUser?.uid, noti?.byuid].sort().join(':')
     const currentUsername = useFetchUserDetails(auth?.currentUser?.uid, 'username')
 
-    console.log(noti)
-
     const [show, setShow] = useState(false);
 
     const removeNotification = () => {
@@ -50,18 +48,20 @@ export default function Notification({ noti, handleClose }) {
     return (
         <>
             <div className='notification'>
-                <Link onClick={handleClose} to={`/user/${noti.byuid}`}>
-                    <img src={photo ?? `https://api.dicebear.com/9.x/dylan/svg?seed=${username}?size=96`} className='notification_image' />
-                </Link>
-                <div className='notification_right'>
-                    {noti.text} <span className='noti_time'>{timeDifference(new Date(), new Date(noti.timestamp))}</span>
-                    <div className='notification_btns'>
-                        {noti?.connection && <div onClick={acceptConnection} className='notification_accept'>accept</div>}
-                        {noti?.comment && <div onClick={() => setShow(!show)} className='notification_delete'>note&nbsp;&nbsp;</div>}
-                        <div onClick={removeNotification} className='notification_delete'>{noti?.connection ? 'decline' : 'clear'}</div>
+                <div className='notification_header'>
+                    <Link onClick={handleClose} to={`/user/${noti.byuid}`}>
+                        <img src={photo ?? `https://api.dicebear.com/9.x/dylan/svg?seed=${username}?size=96`} className='notification_image' />
+                    </Link>
+                    <div className='notification_right'>
+                        {noti.text} <span className='noti_time'>{timeDifference(new Date(), new Date(noti.timestamp))}</span>
+                        <div className='notification_btns'>
+                            {noti?.connection && <div onClick={acceptConnection} className='notification_accept'>accept</div>}
+                            {noti?.comment && <div onClick={() => setShow(!show)} className='notification_delete'>note&nbsp;&nbsp;</div>}
+                            <div onClick={removeNotification} className='notification_delete'>{noti?.connection ? 'decline' : 'clear'}</div>
+                        </div>
                     </div>
                 </div>
-                {noti?.poster && <Link onClick={handleClose} to={`/singlecontent/${noti.id}/${noti.type}/${noti?.name}`}>
+                {noti?.poster && <Link onClick={handleClose} to={noti?.feed ? `/feed?id=${noti?.id}` : `/singlecontent/${noti.id}/${noti.type}/${noti?.name}`}>
                     <img src={`https://image.tmdb.org/t/p/w342/${noti.poster}`} className='notification_poster' />
                 </Link>}
             </div>

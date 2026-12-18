@@ -1,15 +1,15 @@
 .single_feed {
-    margin-bottom: 30px;
+    margin-bottom: 40px;
 }
 
 .feed_user_img {
     width: 30px;
     height: 30px;
-    border-radius: 6px;
+    border-radius: 50%;
 }
 
 .feed_user_name {
-    font-weight: 500;
+    font-weight: 600;
     font-size: 18px;
 }
 
@@ -22,12 +22,7 @@
     color: rgb(255, 167, 38);
 }
 
-.feed_caption {
-    margin-top: 10px;
-}
-
 .feed_title_right {
-    margin-left: 5px;
     display: flex;
     align-items: center;
 }
@@ -35,45 +30,54 @@
 .feed_title {
     display: flex;
     align-items: center;
+    gap: 10px;
+    margin: 0 10px;
 }
 
 .feed_time {
-    color: lightgray;
-    font-size: small;
+    color: #8e8e93;
+    font-size: 13px;
 }
 
 .feed_photo {
     width: 100%;
-    height: auto;
-    max-height: 550px;
     margin-top: 10px;
+    height: auto;
+    max-height: 600px;
     border-radius: 10px;
     object-fit: cover;
 }
 
 .feed_actions {
     display: flex;
+    margin: 0 10px;
     margin-top: 5px;
     justify-content: space-between;
 }
 
 .feed_actions_left {
     display: flex;
-    gap: 10px;
+    gap: 14px;
 }
 
 .feed_ptitle {
     font-size: 18px;
-    margin-top: 5px;
     cursor: pointer;
     width: fit-content;
-    font-weight: 500;
-    color: rgb(255, 167, 38);
+    font-weight: 600;
+}
+
+.feed_caption {
+    color: #d1d5db;
 }
 
 .feed_delete {
     display: flex;
     justify-content: flex-end !important;
+}
+
+.feed_delete:hover {
+    color: red;
 }
 
 .feed_like_box {
@@ -83,4 +87,36 @@
 
 .feed_like_count {
     font-weight: 600;
+    cursor: pointer;
+}
+
+.feed_ptitle_box {
+    margin: 0 10px;
+}
+
+.floating-heart {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    pointer-events: none;
+    z-index: 10;
+    transform: translate(-50%, -50%) scale(0.5);
+    animation: floatUp 0.85s ease-out forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate(calc(-50% + var(--x) * 0.6), calc(-50% + var(--y) * 0.6)) scale(1.1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(0.8);
+    }
 }

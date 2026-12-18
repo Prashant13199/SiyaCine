@@ -10,6 +10,10 @@ import { RiDeleteBin7Line } from "react-icons/ri";
 import { GoHeart } from "react-icons/go";
 import { GoHeartFill } from "react-icons/go";
 import useFetchFeed from "../../hooks/useFetchFeed"
+import { addNotification } from '../../Services/utlitities';
+import { Modal } from 'react-bootstrap';
+import CloseIcon from '@mui/icons-material/Close';
+import SingleUser from '../SingleUser';
 
 export default function SingleFeed({ feed, refresh, setRefresh }) {
 
@@ -19,6 +23,27 @@ export default function SingleFeed({ feed, refresh, setRefresh }) {
     const photo = useFetchUserDetails(feed.uid, 'photo')
     const username = useFetchUserDetails(feed.uid, 'username')
     const likes = useFetchFeed("likes", feed?.id, refresh)
+    const [hearts, setHearts] = useState([]);
+    const [showLikes, setShowLikes] = useState(false);
+
+    const onLikeClick = (e) => {
+        if (!like) {
+            const burst = Array.from({ length: 10 }, (_, i) => ({
+                id: Date.now() + i,
+                x: Math.floor(Math.random() * 80) - 40,
+                y: -(Math.floor(Math.random() * 50) + 60),
+                delay: Math.random() * 0.25,
+                size: Math.floor(Math.random() * 10) + 12,
+            }));
+            setHearts((prev) => [...prev, ...burst]);
+            setTimeout(() => {
+                setHearts((prev) =>
+                    prev.filter((h) => !burst.some((b) => b.id === h.id))
+                );
+            }, 1000);
+        }
+        handleLike()
+    };
 
     useEffect(() => {
         const hasLiked = [...likes].filter((like) => like.uid === auth?.currentUser?.uid)
@@ -36,51 +61,91 @@ export default function SingleFeed({ feed, refresh, setRefresh }) {
             database.ref(`Feeds/${feed.id}/likes/${auth?.currentUser?.uid}`).set({
                 uid: auth?.currentUser?.uid,
                 timestamp: Date.now()
-            }).then(() => setLike(true)).catch((e) => console.log(e));
+            }).then(() => {
+                setLike(true)
+                if (auth?.currentUser?.uid !== feed?.uid) {
+                    addNotification(feed?.uid, feed?.id, `${username} liked your feed`, feed?.photo)
+                }
+            }).catch((e) => console.log(e));
         }
         setRefresh(!refresh)
     }
 
     return (
-        <div className='single_feed'>
-            <Link className="feed_user_link" to={auth?.currentUser?.uid === feed.uid ? '/profile' : `/user/${feed.uid}`}>
-                <div className='feed_title'>
-                    <img className='feed_user_img' src={photo} />
-                    <div className='feed_title_right'>
-                        <span className='feed_user_name'>{username}</span>
-                        <span>&nbsp;&middot;&nbsp;</span>
-                        <span className='feed_time'>{timeDifference(new Date(), feed.timestamp)}</span>
+        <>
+            <Modal size='md' show={showLikes} onHide={() => setShowLikes(false)} centered>
+                <Modal.Body>
+                    <div className='modal_header'>
+                        <h2>Likes</h2>
+                        <IconButton onClick={() => setShowLikes(false)}><CloseIcon style={{ color: 'red' }} /></IconButton>
                     </div>
-                </div>
-            </Link>
-            <img className='feed_photo' src={feed.photo} />
-            <div className='feed_actions'>
-                <div className='feed_actions_left'>
-                    <div className='feed_like_box'>
-                        <Tooltip title="Like" placement='top'>
-                            <IconButton onClick={handleLike}>
-                                {like ? <GoHeartFill color="red" /> : <GoHeart />}
+                    <div style={{ height: '50vh', overflowY: 'auto' }}>
+                        {likes?.map((like) => {
+                            return (
+                                <SingleUser user={like.uid} />
+                            )
+                        })}
+                    </div>
+                </Modal.Body>
+            </Modal>
+
+            <div className='single_feed' id={feed?.id}>
+                <Link className="feed_user_link" to={auth?.currentUser?.uid === feed.uid ? '/profile' : `/user/${feed.uid}`}>
+                    <div className='feed_title'>
+                        <img className='feed_user_img' src={photo} />
+                        <div className='feed_title_right'>
+                            <span className='feed_user_name'>{username}</span>
+                            <span>&nbsp;&middot;&nbsp;</span>
+                            <span className='feed_time'>{timeDifference(new Date(), feed.timestamp)}</span>
+                        </div>
+                    </div>
+                </Link>
+                <img className='feed_photo' src={feed.photo} />
+                <div className='feed_actions'>
+                    <div className='feed_actions_left'>
+                        <div className='feed_like_box'>
+                            <Tooltip title="Like" placement='top'>
+                                <div style={{ position: "relative", display: "inline-block" }}>
+                                    {hearts.map((h) => (
+                                        <span
+                                            key={h.id}
+                                            className="floating-heart"
+                                            style={{
+                                                "--x": `${h.x}px`,
+                                                "--y": `${h.y}px`,
+                                                fontSize: `${h.size}px`,
+                                                animationDelay: `${h.delay}s`,
+                                            }}
+                                        >
+                                            <GoHeartFill color="red" />
+                                        </span>
+                                    ))}
+                                    <IconButton onClick={onLikeClick}>
+                                        {like ? <GoHeartFill color="red" /> : <GoHeart />}
+                                    </IconButton>
+                                </div>
+                            </Tooltip>
+                            {likes?.length > 0 && <div onClick={() => setShowLikes(true)} className='feed_like_count'>{likes?.length}</div>}
+                        </div>
+
+                        <Tooltip title="Comment" placement='top'>
+                            <IconButton>
+                                <FiMessageCircle />
                             </IconButton>
                         </Tooltip>
-                        {likes?.length > 0 && <div className='feed_like_count'>{likes?.length}</div>}
                     </div>
-                    <Tooltip title="Comment" placement='top'>
-                        <IconButton>
-                            <FiMessageCircle />
-                        </IconButton>
-                    </Tooltip>
+                    {auth?.currentUser?.uid === feed.uid &&
+                        <Tooltip title="Delete" placement='top'>
+                            <IconButton className='feed_delete' onClick={deletePost}>
+                                <RiDeleteBin7Line />
+                            </IconButton>
+                        </Tooltip>}
                 </div>
-                {auth?.currentUser?.uid === feed.uid &&
-                    <Tooltip title="Delete" placement='top'>
-                        <IconButton className='feed_delete' onClick={deletePost}>
-                            <RiDeleteBin7Line />
-                        </IconButton>
-                    </Tooltip>}
+                <div className='feed_ptitle_box'>
+                    <span className='feed_ptitle' onClick={() => history.push(`/singlecontent/${feed.pid}/${feed.type}/${feed?.title}`)}>{feed.title}</span>
+                    <span className='feed_caption'>{" "}{feed.caption}</span>
+                </div>
             </div>
-            <div>
-                <span className='feed_ptitle' onClick={() => history.push(`/singlecontent/${feed.pid}/${feed.type}/${feed?.title}`)}>{feed.title}</span>
-                <span className='feed_caption'>{" "}{feed.caption}</span>
-            </div>
-        </div>
+        </>
     )
 }
