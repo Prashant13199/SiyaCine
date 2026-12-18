@@ -59,7 +59,7 @@
 
 .feed_actions_left {
     display: flex;
-    gap: 5px;
+    gap: 10px;
 }
 
 .feed_ptitle {
@@ -74,4 +74,13 @@
 .feed_delete {
     display: flex;
     justify-content: flex-end !important;
+}
+
+.feed_like_box {
+    display: flex;
+    align-items: center;
+}
+
+.feed_like_count {
+    font-weight: 600;
 }

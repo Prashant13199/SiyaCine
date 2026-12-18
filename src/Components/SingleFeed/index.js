@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import './style.css'
 import useFetchUserDetails from '../../hooks/useFetchUserDetails'
 import { IconButton, Tooltip } from '@mui/material';
@@ -9,14 +9,36 @@ import { FiMessageCircle } from "react-icons/fi";
 import { RiDeleteBin7Line } from "react-icons/ri";
 import { GoHeart } from "react-icons/go";
 import { GoHeartFill } from "react-icons/go";
+import useFetchFeed from "../../hooks/useFetchFeed"
 
 export default function SingleFeed({ feed, refresh, setRefresh }) {
+
     const history = useHistory()
+    const [like, setLike] = useState(false)
+
     const photo = useFetchUserDetails(feed.uid, 'photo')
     const username = useFetchUserDetails(feed.uid, 'username')
+    const likes = useFetchFeed("likes", feed?.id, refresh)
+
+    useEffect(() => {
+        const hasLiked = [...likes].filter((like) => like.uid === auth?.currentUser?.uid)
+        setLike(hasLiked?.length)
+    }, [likes])
 
     const deletePost = () => {
         database.ref(`Feeds/${feed.id}`).remove().then(() => setRefresh(!refresh)).catch((e) => console.log(e));
+    }
+
+    const handleLike = () => {
+        if (like) {
+            database.ref(`Feeds/${feed.id}/likes/${auth?.currentUser?.uid}`).remove().then(() => setLike(false)).catch((e) => console.log(e));
+        } else {
+            database.ref(`Feeds/${feed.id}/likes/${auth?.currentUser?.uid}`).set({
+                uid: auth?.currentUser?.uid,
+                timestamp: Date.now()
+            }).then(() => setLike(true)).catch((e) => console.log(e));
+        }
+        setRefresh(!refresh)
     }
 
     return (
@@ -34,11 +56,14 @@ export default function SingleFeed({ feed, refresh, setRefresh }) {
             <img className='feed_photo' src={feed.photo} />
             <div className='feed_actions'>
                 <div className='feed_actions_left'>
-                    <Tooltip title="Like" placement='top'>
-                        <IconButton>
-                            <GoHeart />
-                        </IconButton>
-                    </Tooltip>
+                    <div className='feed_like_box'>
+                        <Tooltip title="Like" placement='top'>
+                            <IconButton onClick={handleLike}>
+                                {like ? <GoHeartFill color="red" /> : <GoHeart />}
+                            </IconButton>
+                        </Tooltip>
+                        {likes?.length > 0 && <div className='feed_like_count'>{likes?.length}</div>}
+                    </div>
                     <Tooltip title="Comment" placement='top'>
                         <IconButton>
                             <FiMessageCircle />

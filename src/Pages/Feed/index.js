@@ -6,7 +6,7 @@ import { CircularProgress } from '@mui/material'
 
 export default function Feed() {
     const [refresh, setRefresh] = useState(false)
-    const feeds = useFetchFeed(refresh)
+    const feeds = useFetchFeed("feed", "", refresh)
 
     return (
         <div className='feed'>
