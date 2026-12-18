@@ -1,5 +1,5 @@
 import React from 'react';
-import { database } from "../firebase";
+import { auth, database } from "../firebase";
 import { useLocation } from 'react-router-dom';
 
 export const getUsername = (id) => {
@@ -47,7 +47,7 @@ export function makeid(length) {
 export function addNotification(uid, id, text, poster) {
     database.ref(`/Users/${uid}/notifications/${id}`).update({
         timestamp: Date.now(),
-        byuid: uid,
+        byuid: auth?.currentUser?.uid,
         id: id,
         text: text,
         poster: poster,

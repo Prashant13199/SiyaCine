@@ -10,8 +10,8 @@ export default function SingleUser({ user }) {
     return (
         <Link to={user === auth?.currentUser?.uid ? '/profile' : `/user/${user}`} style={{ textDecoration: 'none' }}>
             <div className='single_user'>
-                <img src={photo} className='single_user_pic' />
-                <div className='single_user_name'>{username}</div>
+                <img src={photo ?? 'https://api.dicebear.com/8.x/fun-emoji/svg?seed=fun?size=96'} className='single_user_pic' />
+                <div className='single_user_name'>{username ?? "Loading"}</div>
             </div>
         </Link>
     )

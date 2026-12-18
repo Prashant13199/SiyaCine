@@ -17,6 +17,8 @@ export default function Feed() {
         document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: "end", inline: "end", });
     }, [id, feeds])
 
+    console.log(loading, feeds?.length)
+
     return (
         <div className='feed'>
             {!loading ? feeds?.map((feed) => {
@@ -24,7 +26,7 @@ export default function Feed() {
             }) : <div className="loading">
                 <CircularProgress color='warning' />
             </div>}
-            {!loading && feeds?.length === 0 &&
+            {(!loading && feeds?.length === 0) &&
                 <div className='empty_container'>
                     <FaBoxOpen className='empty_icon' />
                     <div className='empty_text'>No feeds to show</div>

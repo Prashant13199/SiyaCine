@@ -7,8 +7,6 @@ export default function useFetchFeed(type, id, refresh) {
     const [loading, setLoading] = useState(true)
 
     useEffect(() => {
-        setLoading(true)
-        setContent([])
         if (type === "feed") {
             database.ref(`/Feeds`).orderByChild("timestamp").once('value', snapshot => {
                 let arr = []
@@ -16,6 +14,7 @@ export default function useFetchFeed(type, id, refresh) {
                     arr.push(snap.val())
                 })
                 setContent(arr.reverse())
+                setLoading(false)
             })
         } else if (type === "likes") {
             database.ref(`/Feeds/${id}/${type}`).orderByChild("timestamp").once('value', snapshot => {
@@ -24,9 +23,9 @@ export default function useFetchFeed(type, id, refresh) {
                     arr.push(snap.val())
                 })
                 setContent(arr.reverse())
+                setLoading(false)
             })
         }
-        setLoading(false)
     }, [refresh, type, id])
 
     return [content, loading];

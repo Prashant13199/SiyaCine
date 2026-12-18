@@ -23,6 +23,7 @@ export default function SingleFeed({ feed, refresh, setRefresh }) {
 
     const photo = useFetchUserDetails(feed.uid, 'photo')
     const username = useFetchUserDetails(feed.uid, 'username')
+    const currentUsername = useFetchUserDetails(auth?.currentUser?.uid, 'username')
     const [likes, loading] = useFetchFeed("likes", feed?.id, refresh)
     const [hearts, setHearts] = useState([]);
     const [showLikes, setShowLikes] = useState(false);
@@ -66,7 +67,7 @@ export default function SingleFeed({ feed, refresh, setRefresh }) {
             }).then(() => {
                 setLike(true)
                 if (auth?.currentUser?.uid !== feed?.uid) {
-                    addNotification(feed?.uid, feed?.id, `${username} liked your feed`, feed?.photo)
+                    addNotification(feed?.uid, feed?.id, `${currentUsername} liked your feed`, feed?.photo)
                 }
             }).catch((e) => console.log(e));
         }
@@ -109,15 +110,15 @@ export default function SingleFeed({ feed, refresh, setRefresh }) {
             <div className='single_feed' id={feed?.id}>
                 <Link className="feed_user_link" to={auth?.currentUser?.uid === feed.uid ? '/profile' : `/user/${feed.uid}`}>
                     <div className='feed_title'>
-                        <img className='feed_user_img' src={photo} />
+                        <img className='feed_user_img' src={photo ?? 'https://api.dicebear.com/8.x/fun-emoji/svg?seed=fun?size=96'} />
                         <div className='feed_title_right'>
-                            <span className='feed_user_name'>{username}</span>
+                            <span className='feed_user_name'>{username ?? 'Loading'}</span>
                             <span>&nbsp;&middot;&nbsp;</span>
                             <span className='feed_time'>{timeDifference(new Date(), feed.timestamp)}</span>
                         </div>
                     </div>
                 </Link>
-                <img className='feed_photo' src={feed.photo} />
+                <img className='feed_photo' src={feed.photo ?? "https://moviereelist.com/wp-content/uploads/2019/07/poster-placeholder.jpg"} />
                 <div className='feed_actions'>
                     <div className='feed_actions_left'>
                         <div className='feed_like_box'>
