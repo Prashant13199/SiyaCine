@@ -108,60 +108,58 @@ export default function SingleFeed({ feed, refresh, setRefresh }) {
             </Modal>
 
             <div className='single_feed' id={feed?.id}>
-                <Link className="feed_user_link" to={auth?.currentUser?.uid === feed.uid ? '/profile' : `/user/${feed.uid}`}>
-                    <div className='feed_title'>
-                        <img className='feed_user_img' src={photo ?? 'https://api.dicebear.com/8.x/fun-emoji/svg?seed=fun?size=96'} />
-                        <div className='feed_title_right'>
-                            <span className='feed_user_name'>{username ?? 'Loading'}</span>
-                            <span>&nbsp;&middot;&nbsp;</span>
-                            <span className='feed_time'>{timeDifference(new Date(), feed.timestamp)}</span>
-                        </div>
-                    </div>
-                </Link>
                 <img className='feed_photo' src={feed.photo ?? "https://moviereelist.com/wp-content/uploads/2019/07/poster-placeholder.jpg"} />
-                <div className='feed_actions'>
-                    <div className='feed_actions_left'>
-                        <div className='feed_like_box'>
-                            <Tooltip title="Like" placement='top'>
-                                <div style={{ position: "relative", display: "inline-block" }}>
-                                    {hearts.map((h) => (
-                                        <span
-                                            key={h.id}
-                                            className="floating-heart"
-                                            style={{
-                                                "--x": `${h.x}px`,
-                                                "--y": `${h.y}px`,
-                                                fontSize: `${h.size}px`,
-                                                animationDelay: `${h.delay}s`,
-                                            }}
-                                        >
-                                            <GoHeartFill color="red" />
-                                        </span>
-                                    ))}
-                                    <IconButton onClick={onLikeClick}>
-                                        {like ? <GoHeartFill color="red" /> : <GoHeart />}
-                                    </IconButton>
-                                </div>
-                            </Tooltip>
-                            {likes?.length > 0 && <div onClick={() => setShowLikes(true)} className='feed_like_count'>{likes?.length}</div>}
-                        </div>
-
-                        <Tooltip title="Comment" placement='top'>
-                            <IconButton>
-                                <FiMessageCircle />
-                            </IconButton>
-                        </Tooltip>
-                    </div>
-                    {auth?.currentUser?.uid === feed.uid &&
-                        <Tooltip title="Delete" placement='top'>
-                            <IconButton className='feed_delete' onClick={() => setShowDelete(true)}>
-                                <RiDeleteBin7Line />
-                            </IconButton>
-                        </Tooltip>}
-                </div>
-                <div className='feed_ptitle_box'>
+                <div className='feed_details'>
                     <span className='feed_ptitle' onClick={() => history.push(`/singlecontent/${feed.pid}/${feed.type}/${feed?.title}`)}>{feed.title}</span>
                     <span className='feed_caption'>{" "}{feed.caption}</span>
+                    <div className='feed_bottom'>
+                        <Link className="feed_user_link" to={auth?.currentUser?.uid === feed.uid ? '/profile' : `/user/${feed.uid}`}>
+                            <div className='feed_title'>
+                                <img className='feed_user_img' src={photo ?? 'https://api.dicebear.com/8.x/fun-emoji/svg?seed=fun?size=96'} />
+                                <div>
+                                    <div className='feed_user_name'>{username ?? 'Loading'}</div>
+                                    <div className='feed_time'>{timeDifference(new Date(), feed.timestamp)}</div>
+                                </div>
+                            </div>
+                        </Link>
+                        <div className='feed_actions'>
+                            <div className='feed_like_box'>
+                                <Tooltip title="Like" placement='top'>
+                                    <div style={{ position: "relative", display: "inline-block" }}>
+                                        {hearts.map((h) => (
+                                            <span
+                                                key={h.id}
+                                                className="floating-heart"
+                                                style={{
+                                                    "--x": `${h.x}px`,
+                                                    "--y": `${h.y}px`,
+                                                    fontSize: `${h.size}px`,
+                                                    animationDelay: `${h.delay}s`,
+                                                }}
+                                            >
+                                                <GoHeartFill color="red" />
+                                            </span>
+                                        ))}
+                                        <IconButton onClick={onLikeClick}>
+                                            {like ? <GoHeartFill color="red" /> : <GoHeart />}
+                                        </IconButton>
+                                    </div>
+                                </Tooltip>
+                                {likes?.length > 0 && <div onClick={() => setShowLikes(true)} className='feed_like_count'>{likes?.length}</div>}
+                            </div>
+                            <Tooltip title="Comment" placement='top'>
+                                <IconButton>
+                                    <FiMessageCircle />
+                                </IconButton>
+                            </Tooltip>
+                            {auth?.currentUser?.uid === feed.uid &&
+                                <Tooltip title="Delete" placement='top'>
+                                    <IconButton className='feed_delete' onClick={() => setShowDelete(true)}>
+                                        <RiDeleteBin7Line />
+                                    </IconButton>
+                                </Tooltip>}
+                        </div>
+                    </div>
                 </div>
             </div>
         </>

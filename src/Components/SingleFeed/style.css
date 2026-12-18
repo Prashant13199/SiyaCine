@@ -1,5 +1,30 @@
 .single_feed {
-    margin-bottom: 40px;
+    margin-bottom: 20px;
+}
+
+.feed_photo {
+    width: 100%;
+    height: auto;
+    max-height: 560px;
+    object-fit: cover;
+    border-radius: 20px 20px 0 0;
+}
+
+.feed_details {
+    background-color: rgb(34, 34, 34);
+    padding: 10px;
+    border-radius: 0 0 20px 20px;
+}
+
+.feed_ptitle {
+    font-size: 18px;
+    cursor: pointer;
+    width: fit-content;
+    font-weight: 600;
+}
+
+.feed_caption {
+    color: #d1d5db;
 }
 
 .feed_user_img {
@@ -22,16 +47,16 @@
     color: rgb(255, 167, 38);
 }
 
-.feed_title_right {
-    display: flex;
-    align-items: center;
-}
-
 .feed_title {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin: 0 10px;
+}
+
+.feed_bottom {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
 }
 
 .feed_time {
@@ -39,41 +64,9 @@
     font-size: 13px;
 }
 
-.feed_photo {
-    width: 100%;
-    margin-top: 10px;
-    height: auto;
-    max-height: 550px;
-    border-radius: 10px;
-    object-fit: cover;
-}
-
 .feed_actions {
     display: flex;
-    margin: 0 10px;
-    margin-top: 5px;
-    justify-content: space-between;
-}
-
-.feed_actions_left {
-    display: flex;
     gap: 14px;
-}
-
-.feed_ptitle {
-    font-size: 18px;
-    cursor: pointer;
-    width: fit-content;
-    font-weight: 600;
-}
-
-.feed_caption {
-    color: #d1d5db;
-}
-
-.feed_delete {
-    display: flex;
-    justify-content: flex-end !important;
 }
 
 .feed_delete:hover {
@@ -88,10 +81,6 @@
 .feed_like_count {
     font-weight: 600;
     cursor: pointer;
-}
-
-.feed_ptitle_box {
-    margin: 0 10px;
 }
 
 .floating-heart {
