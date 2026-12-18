@@ -22,7 +22,7 @@
 }
 
 .notification_poster {
-    width: 50px;
+    width: 40px;
     height: auto;
     border-radius: 4px;
     margin-left: 5px;
@@ -77,10 +77,6 @@
     .notification_image {
         width: 35px;
         height: 35px;
-    }
-
-    .notification_poster {
-        width: 40px;
     }
 
     .notification_right {

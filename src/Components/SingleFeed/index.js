@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import './style.css'
 import useFetchUserDetails from '../../hooks/useFetchUserDetails'
-import { IconButton, Tooltip } from '@mui/material';
+import { Button, IconButton, Tooltip } from '@mui/material';
 import { timeDifference } from '../../Services/time';
 import { Link, useHistory } from 'react-router-dom';
 import { auth, database } from '../../firebase';
@@ -14,6 +14,7 @@ import { addNotification } from '../../Services/utlitities';
 import { Modal } from 'react-bootstrap';
 import CloseIcon from '@mui/icons-material/Close';
 import SingleUser from '../SingleUser';
+import { VscWarning } from "react-icons/vsc";
 
 export default function SingleFeed({ feed, refresh, setRefresh }) {
 
@@ -25,6 +26,7 @@ export default function SingleFeed({ feed, refresh, setRefresh }) {
     const likes = useFetchFeed("likes", feed?.id, refresh)
     const [hearts, setHearts] = useState([]);
     const [showLikes, setShowLikes] = useState(false);
+    const [showDelete, setShowDelete] = useState(false);
 
     const onLikeClick = (e) => {
         if (!like) {
@@ -89,6 +91,21 @@ export default function SingleFeed({ feed, refresh, setRefresh }) {
                 </Modal.Body>
             </Modal>
 
+            <Modal size='md' show={showDelete} onHide={() => setShowDelete(false)} centered>
+                <Modal.Body>
+                    <div className='logout_container'>
+                        <div className='logout_body'>
+                            <VscWarning className='logout_icon' />
+                            Are you sure to delete?
+                        </div>
+                        <div className='logout_buttons'>
+                            <Button className='connect_btn logout_btn' variant='contained' onClick={() => setShowDelete(false)}>No</Button>
+                            <Button className='connect_btn logout_btn' variant='contained' color='error' onClick={() => deletePost()}>Yes</Button>
+                        </div>
+                    </div>
+                </Modal.Body>
+            </Modal>
+
             <div className='single_feed' id={feed?.id}>
                 <Link className="feed_user_link" to={auth?.currentUser?.uid === feed.uid ? '/profile' : `/user/${feed.uid}`}>
                     <div className='feed_title'>
@@ -136,7 +153,7 @@ export default function SingleFeed({ feed, refresh, setRefresh }) {
                     </div>
                     {auth?.currentUser?.uid === feed.uid &&
                         <Tooltip title="Delete" placement='top'>
-                            <IconButton className='feed_delete' onClick={deletePost}>
+                            <IconButton className='feed_delete' onClick={() => setShowDelete(true)}>
                                 <RiDeleteBin7Line />
                             </IconButton>
                         </Tooltip>}
