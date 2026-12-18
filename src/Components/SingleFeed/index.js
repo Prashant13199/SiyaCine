@@ -23,7 +23,7 @@ export default function SingleFeed({ feed, refresh, setRefresh }) {
 
     const photo = useFetchUserDetails(feed.uid, 'photo')
     const username = useFetchUserDetails(feed.uid, 'username')
-    const likes = useFetchFeed("likes", feed?.id, refresh)
+    const [likes, loading] = useFetchFeed("likes", feed?.id, refresh)
     const [hearts, setHearts] = useState([]);
     const [showLikes, setShowLikes] = useState(false);
     const [showDelete, setShowDelete] = useState(false);

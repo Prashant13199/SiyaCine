@@ -4,8 +4,11 @@ import { database } from '../firebase'
 export default function useFetchFeed(type, id, refresh) {
 
     const [content, setContent] = useState([])
+    const [loading, setLoading] = useState(true)
 
     useEffect(() => {
+        setLoading(true)
+        setContent([])
         if (type === "feed") {
             database.ref(`/Feeds`).orderByChild("timestamp").once('value', snapshot => {
                 let arr = []
@@ -23,8 +26,8 @@ export default function useFetchFeed(type, id, refresh) {
                 setContent(arr.reverse())
             })
         }
-
+        setLoading(false)
     }, [refresh, type, id])
 
-    return content;
+    return [content, loading];
 }

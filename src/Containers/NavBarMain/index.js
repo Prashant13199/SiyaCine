@@ -8,16 +8,16 @@ import CloseIcon from '@mui/icons-material/Close';
 import { Modal, NavbarBrand } from 'react-bootstrap';
 import Login from '../Login';
 import { auth, database } from '../../firebase';
-import './style.css'
-import SearchIcon from '@mui/icons-material/Search';
+import './style.css';
 import { useTheme } from '@mui/material/styles';
 import useFetchUserDetails from '../../hooks/useFetchUserDetails';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import Notification from '../../Components/Notification/Notification';
-import HomeIcon from '@mui/icons-material/Home';
-import FeedIcon from '@mui/icons-material/Feed';
-import PublicIcon from '@mui/icons-material/Public';
+import { HiOutlineHome } from "react-icons/hi2";
+import { MdOutlineFeed } from "react-icons/md";
 import { capitalizeWords } from '../../Services/utlitities';
+import { RxGlobe } from "react-icons/rx";
+import { GoSearch } from "react-icons/go";
 
 export default function NavBarMain({ top, scrollTop }) {
 
@@ -178,19 +178,19 @@ export default function NavBarMain({ top, scrollTop }) {
         }></div>
 
         <NavLink onClick={scrollTop} to='/' activeClassName="navlinkActive" className="navlink" exact={true} >
-          <HomeIcon className='nav_icon' />
+          <HiOutlineHome className='nav_icon' />
           Home
         </NavLink>
         <NavLink onClick={scrollTop} to='/discover' activeClassName="navlinkActive" className="navlink" exact={true} >
-          <PublicIcon className='nav_icon' />
+          <RxGlobe className='nav_icon' />
           Discover
         </NavLink>
         <NavLink onClick={scrollTop} to='/search' activeClassName="navlinkActive" className="navlink" exact={true}>
-          <SearchIcon className='nav_icon' />
+          <GoSearch className='nav_icon' />
           Search
         </NavLink>
         {auth?.currentUser?.uid && <NavLink onClick={scrollTop} to='/feed' activeClassName="navlinkActive" className="navlink" exact={true} >
-          <FeedIcon className='nav_icon' />
+          <MdOutlineFeed className='nav_icon' />
           Feed
         </NavLink>}
         {auth?.currentUser?.uid && <NavLink className="navlink" exact={true} onClick={scrollTop} to='/profile' activeClassName="navlinkActive">

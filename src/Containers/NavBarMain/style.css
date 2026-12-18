@@ -132,6 +132,10 @@
     align-items: center;
 }
 
+.nav_icon {
+    font-size: 20px;
+}
+
 @media screen and (max-width: 660px) {
 
     .navbar_main {
@@ -141,10 +145,6 @@
     .navbar__img {
         height: 20px;
         width: 20px;
-    }
-
-    .nav_icon {
-        font-size: 20px !important;
     }
 
     .slide-to-home {

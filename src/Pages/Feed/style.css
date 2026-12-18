@@ -3,8 +3,26 @@
     margin: auto;
 }
 
+.empty_container {
+    display: grid;
+    place-items: center;
+}
+
+.empty_icon {
+    font-size: 150px;
+    color: rgb(255, 167, 38);
+}
+
+.empty_text {
+    color: #8e8e93;
+}
+
 @media only screen and (max-width: 660px) {
     .feed {
         max-width: 100%;
+    }
+
+    .empty_icon {
+        font-size: 100px;
     }
 }
