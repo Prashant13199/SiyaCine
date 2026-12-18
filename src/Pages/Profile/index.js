@@ -64,13 +64,6 @@ export default function Profile({ scrollTop }) {
     setSelectedGenres(dbGenre)
   }
 
-  useEffect(() => {
-    scrollTop();
-    database.ref(`/Users/${auth?.currentUser?.uid}`).update({
-      timestamp: Date.now()
-    }).catch((e) => console.log("Error", e))
-  }, [])
-
   const addBackdrop = () => {
     setBackdrop(window.innerWidth > 900 ? favourite[0]?.data?.backdrop_path : '')
   }

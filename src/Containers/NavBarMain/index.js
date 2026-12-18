@@ -11,7 +11,7 @@ import { auth, database } from '../../firebase';
 import './style.css';
 import { useTheme } from '@mui/material/styles';
 import useFetchUserDetails from '../../hooks/useFetchUserDetails';
-import NotificationsIcon from '@mui/icons-material/Notifications';
+import { HiOutlineBell } from "react-icons/hi2";
 import Notification from '../../Components/Notification/Notification';
 import { HiOutlineHome } from "react-icons/hi2";
 import { MdOutlineFeed } from "react-icons/md";
@@ -157,7 +157,7 @@ export default function NavBarMain({ top, scrollTop }) {
                   }
                 }} to='#' exact={true} style={{ textDecoration: 'none', color: theme.palette.text.primary, marginRight: '10px' }} activeStyle={{ opacity: 1, color: show2 ? theme.palette.warning.main : theme.palette.text.primary }}>
                   <Badge badgeContent={notifications?.length} color="warning">
-                    <NotificationsIcon />
+                    <HiOutlineBell className='nav_icon' />
                   </Badge>
                 </NavLink>
               </Nav>}
