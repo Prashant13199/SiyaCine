@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react'
-import './style.css'
-import useFetchFeed from '../../hooks/useFetchFeed'
-import SingleFeed from '../../Components/SingleFeed'
-import { CircularProgress } from '@mui/material'
-import { useQuery } from '../../Services/utlitities'
+import React, { useEffect, useState } from 'react';
+import './style.css';
+import useFetchFeed from '../../hooks/useFetchFeed';
+import SingleFeed from '../../Components/SingleFeed';
+import { CircularProgress } from '@mui/material';
+import { useQuery } from '../../Services/utlitities';
 import { FaBoxOpen } from "react-icons/fa";
 
 export default function Feed() {
