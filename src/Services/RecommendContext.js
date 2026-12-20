@@ -10,8 +10,10 @@ export const RecommendContext = createContext();
 export default function RecommendProvider(props) {
 
     const [number, setNumber] = useState(0)
+    const [nowPlayingNumber, setNowPlayingNumber] = useState(0)
     const [recommendation, setRecommendation] = useState([])
     const [favouriteData, setFavoriteData] = useState({})
+    const [nowPlayingData, setNowPlayingData] = useState({})
 
     const favourite = useFetchDBData(auth?.currentUser?.uid, 'favourites')
 
@@ -27,11 +29,16 @@ export default function RecommendProvider(props) {
 
     useEffect(() => {
         setNumber(getRandomInt(0, favourite?.length))
+        setNowPlayingNumber(getRandomInt(0, nowPlaying?.length))
     }, [favourite])
 
     useEffect(() => {
         fetchRecommendation();
     }, [number])
+
+    useEffect(() => {
+        setNowPlayingData(nowPlaying[nowPlayingNumber])
+    }, [nowPlayingNumber])
 
     const fetchRecommendation = async () => {
         try {
@@ -53,7 +60,7 @@ export default function RecommendProvider(props) {
             value={{
                 recommendation, favouriteData, nowplaying,
                 topratedmovie, topratedtv, trendingMovie,
-                trendingTv, providersMovie, providersTV, genres, nowPlaying
+                trendingTv, providersMovie, providersTV, genres, nowPlayingData
             }}>
             {props.children}
         </RecommendContext.Provider>

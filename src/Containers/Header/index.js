@@ -1,21 +1,51 @@
 import './style.css';
-import SingleSlide from '../../Components/SingleSlide/SingleSlide';
 import { RecommendContext } from '../../Services/RecommendContext';
-import { useContext } from 'react';
+import { useContext, useEffect, useState } from 'react';
+import axios from 'axios';
+import { Link } from 'react-router-dom';
 
 export default function Header() {
 
-  const { nowPlaying } = useContext(RecommendContext);
+  const { nowPlayingData } = useContext(RecommendContext);
+
+  const [image, setImage] = useState('')
+  const [logo, setLogo] = useState('')
+
+  const fetchDetails = async () => {
+    try {
+      const { data } = await axios.get(
+        `https://api.themoviedb.org/3/movie/${nowPlayingData?.id}?api_key=${process.env.REACT_APP_API_KEY}&language=en-US`
+      );
+      setImage(window.innerWidth > 800 ? data?.backdrop_path : data?.poster_path);
+    }
+    catch (e) {
+      console.log(e)
+    }
+  };
+
+  const fetchLogo = async () => {
+    try {
+      const { data } = await axios.get(
+        `https://api.themoviedb.org/3/movie/${nowPlayingData?.id}/images?api_key=${process.env.REACT_APP_API_KEY}&include_image_language=en`
+      );
+      setLogo(data.logos[0]?.file_path)
+    }
+    catch (e) {
+      console.log(e)
+    }
+  }
+
+  useEffect(() => {
+    fetchDetails()
+    fetchLogo()
+  }, [nowPlayingData])
 
   return (
-    <div className="slider-container">
-      <div className="slider-track">
-        {nowPlaying?.map((data, index) => (
-          <div key={index}>
-            <SingleSlide key={data?.id} data={data} index={index} />
-          </div>
-        ))}
+    <Link to={`/singlecontent/${nowPlayingData?.id}/movie/${nowPlayingData?.name || nowPlayingData?.title}`} style={{ textDecoration: 'none' }}>
+      <div className='header'>
+        <img src={`https://image.tmdb.org/t/p/original/${image}`} className='header_image' />
+        {logo && <img src={`https://image.tmdb.org/t/p/original/${logo}`} className="header_logo" />}
       </div>
-    </div>
+    </Link>
   )
 }
