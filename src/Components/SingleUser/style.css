@@ -2,6 +2,7 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
+    object-fit: cover;
 }
 
 .single_user_name {
@@ -18,5 +19,12 @@
 .single_user {
     display: flex;
     align-items: center;
-    margin: 15px;
+    margin-top: 20px;
+}
+
+@media only screen and (max-width: 660px) {
+    .single_user_pic {
+        width: 30px;
+        height: 30px;
+    }
 }

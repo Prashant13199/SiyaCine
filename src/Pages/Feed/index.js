@@ -17,8 +17,6 @@ export default function Feed() {
         document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: "end", inline: "end", });
     }, [id, feeds])
 
-    console.log(loading, feeds?.length)
-
     return (
         <div className='feed'>
             {!loading ? feeds?.map((feed) => {

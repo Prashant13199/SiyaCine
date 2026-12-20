@@ -62,7 +62,7 @@ export default function Notification({ noti, handleClose }) {
                     </div>
                 </div>
                 {noti?.poster && <Link onClick={handleClose} to={noti?.feed ? `/feed?id=${noti?.id}` : `/singlecontent/${noti.id}/${noti.type}/${noti?.name}`}>
-                    <img src={`https://image.tmdb.org/t/p/w342/${noti.poster}`} className='notification_poster' />
+                    <img src={noti.poster ? `https://image.tmdb.org/t/p/w342/${noti.poster}` : "https://moviereelist.com/wp-content/uploads/2019/07/poster-placeholder.jpg"} className='notification_poster' />
                 </Link>}
             </div>
             {show && <div className='noti_comment'>

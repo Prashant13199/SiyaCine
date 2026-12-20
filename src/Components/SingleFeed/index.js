@@ -15,6 +15,8 @@ import { Modal } from 'react-bootstrap';
 import CloseIcon from '@mui/icons-material/Close';
 import SingleUser from '../SingleUser';
 import { VscWarning } from "react-icons/vsc";
+import AddFeedComment from '../AddFeedComment';
+import FeedComment from '../FeedComment';
 
 export default function SingleFeed({ feed, refresh, setRefresh }) {
 
@@ -24,9 +26,11 @@ export default function SingleFeed({ feed, refresh, setRefresh }) {
     const photo = useFetchUserDetails(feed.uid, 'photo')
     const username = useFetchUserDetails(feed.uid, 'username')
     const currentUsername = useFetchUserDetails(auth?.currentUser?.uid, 'username')
-    const [likes, loading] = useFetchFeed("likes", feed?.id, refresh)
+    const [likes] = useFetchFeed("likes", feed?.id, refresh)
+    const [comments] = useFetchFeed("comments", feed?.id, refresh)
     const [hearts, setHearts] = useState([]);
     const [showLikes, setShowLikes] = useState(false);
+    const [showComments, setShowComments] = useState(false);
     const [showDelete, setShowDelete] = useState(false);
 
     const onLikeClick = (e) => {
@@ -92,6 +96,24 @@ export default function SingleFeed({ feed, refresh, setRefresh }) {
                 </Modal.Body>
             </Modal>
 
+            <Modal size='md' show={showComments} onHide={() => setShowComments(false)} centered>
+                <Modal.Body>
+                    <div className='modal_header'>
+                        <h2>Comments</h2>
+                        <IconButton onClick={() => setShowComments(false)}><CloseIcon style={{ color: 'red' }} /></IconButton>
+                    </div>
+                    <div style={{ height: '50vh', overflowY: 'auto' }}>
+                        {comments?.map((comment) => {
+                            return (
+                                <FeedComment data={comment} refresh={refresh} setRefresh={setRefresh} />
+                            )
+                        })}
+                    </div>
+                    <br />
+                    <AddFeedComment feed={feed} refresh={refresh} setRefresh={setRefresh} />
+                </Modal.Body>
+            </Modal>
+
             <Modal size='md' show={showDelete} onHide={() => setShowDelete(false)} centered>
                 <Modal.Body>
                     <div className='logout_container'>
@@ -108,7 +130,7 @@ export default function SingleFeed({ feed, refresh, setRefresh }) {
             </Modal>
 
             <div className='single_feed' id={feed?.id}>
-                <img className='feed_photo' src={feed.photo ?? "https://moviereelist.com/wp-content/uploads/2019/07/poster-placeholder.jpg"} />
+                <img className='feed_photo' src={feed?.photo ?? "https://moviereelist.com/wp-content/uploads/2019/07/poster-placeholder.jpg"} />
                 <div className='feed_details'>
                     <span className='feed_ptitle' onClick={() => history.push(`/singlecontent/${feed.pid}/${feed.type}/${feed?.title}`)}>{feed.title}</span>
                     <span className='feed_caption'>{" "}{feed.caption}</span>
@@ -147,11 +169,14 @@ export default function SingleFeed({ feed, refresh, setRefresh }) {
                                 </Tooltip>
                                 {likes?.length > 0 && <div onClick={() => setShowLikes(true)} className='feed_like_count'>{likes?.length}</div>}
                             </div>
-                            <Tooltip title="Comment" placement='top'>
-                                <IconButton>
-                                    <FiMessageCircle />
-                                </IconButton>
-                            </Tooltip>
+                            <div className='feed_like_box' onClick={() => setShowComments(true)}>
+                                <Tooltip title="Comment" placement='top'>
+                                    <IconButton>
+                                        <FiMessageCircle />
+                                    </IconButton>
+                                </Tooltip>
+                                {comments?.length > 0 && <div className='feed_like_count'>{comments?.length}</div>}
+                            </div>
                             {auth?.currentUser?.uid === feed.uid &&
                                 <Tooltip title="Delete" placement='top'>
                                     <IconButton className='feed_delete' onClick={() => setShowDelete(true)}>

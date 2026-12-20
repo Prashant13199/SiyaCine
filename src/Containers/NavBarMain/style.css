@@ -183,4 +183,8 @@
         width: 100px;
     }
 
+    .navbar_back {
+        margin-bottom: 0px;
+    }
+
 }

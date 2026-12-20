@@ -16,7 +16,7 @@ export default function useFetchFeed(type, id, refresh) {
                 setContent(arr.reverse())
                 setLoading(false)
             })
-        } else if (type === "likes") {
+        } else {
             database.ref(`/Feeds/${id}/${type}`).orderByChild("timestamp").once('value', snapshot => {
                 let arr = []
                 snapshot?.forEach((snap) => {

@@ -1,0 +1,51 @@
+.feed_comment {
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.feed_comment_user_image {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.feed_comment_right {
+    margin-left: 10px;
+}
+
+.feed_comment_user_name {
+    font-weight: 600;
+    color: white;
+}
+
+.feed_comment_user_name:hover {
+    color: rgb(255, 167, 38);
+}
+
+.feed_comment_text {
+    color: #d1d5db;
+}
+
+.feed_comment_time {
+    color: #8e8e93;
+    font-size: 13px;
+}
+
+.feed_comment_delete {
+    color: #f08c8c;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.feed_comment_delete:hover {
+    color: red;
+}
+
+@media only screen and (max-width: 660px) {
+    .feed_comment_user_image {
+        width: 30px;
+        height: 30px;
+    }
+}
