@@ -31,9 +31,11 @@ export default function FeedComment({ data, refresh, setRefresh }) {
                 <div>
                     <span className='feed_comment_text'>{data.comment}</span>
                     <span>{" "}</span>
-                    <span className='feed_comment_time'>{timeDifference(new Date(), data.timestamp)}</span>
-                    <span>{" "}</span>
-                    {auth?.currentUser?.uid === data.uid && <div className='feed_comment_delete' onClick={removeComment}>delete</div>}
+                    <div>
+                        <span className='feed_comment_time'>{timeDifference(new Date(), data.timestamp)}</span>
+                        <span>{" "}</span>
+                        {auth?.currentUser?.uid === data.uid && <span className='feed_comment_delete' onClick={removeComment}>delete</span>}
+                    </div>
                 </div>
             </div>
         </div>

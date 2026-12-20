@@ -89,7 +89,7 @@ export default function SingleFeed({ feed, refresh, setRefresh }) {
                     <div style={{ height: '50vh', overflowY: 'auto' }}>
                         {likes?.map((like) => {
                             return (
-                                <SingleUser user={like.uid} />
+                                <SingleUser like={like} />
                             )
                         })}
                     </div>

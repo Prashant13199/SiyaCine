@@ -5,22 +5,29 @@
     object-fit: cover;
 }
 
+.single_user_right {
+    margin-left: 10px;
+}
+
 .single_user_name {
     font-weight: 600;
-    margin-left: 10px;
-    font-size: 18px;
     color: white;
+}
+
+.single_user_time {
+    color: #8e8e93;
+    font-size: 13px;
 }
 
 .single_user_name:hover {
     color: rgb(255, 167, 38);
 }
 
-/* .single_user {
+.single_user {
     display: flex;
     align-items: center;
     margin-top: 20px;
-} */
+}
 
 @media only screen and (max-width: 660px) {
     .single_user_pic {

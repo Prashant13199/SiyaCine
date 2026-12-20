@@ -3,6 +3,7 @@ import { RecommendContext } from '../../Services/RecommendContext';
 import { useContext, useEffect, useState } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
+import { CircularProgress } from '@mui/material';
 
 export default function Header() {
 
@@ -44,8 +45,11 @@ export default function Header() {
     <Link to={`/singlecontent/${nowPlayingData?.id}/movie/${nowPlayingData?.name || nowPlayingData?.title}`} style={{ textDecoration: 'none' }}>
       <div className='header'>
         {image && <img src={`https://image.tmdb.org/t/p/original/${image}`} className='header_image' />}
-        {logo && <div className='header_logo_box'>
+        {image && logo && <div className='header_logo_box'>
           <img src={`https://image.tmdb.org/t/p/original/${logo}`} className="header_logo" />
+        </div>}
+        {!image && <div className="loading">
+          <CircularProgress color='warning' />
         </div>}
       </div>
     </Link>
