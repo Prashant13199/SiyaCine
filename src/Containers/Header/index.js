@@ -43,7 +43,7 @@ export default function Header() {
   return (
     <Link to={`/singlecontent/${nowPlayingData?.id}/movie/${nowPlayingData?.name || nowPlayingData?.title}`} style={{ textDecoration: 'none' }}>
       <div className='header'>
-        <img src={`https://image.tmdb.org/t/p/original/${image}`} className='header_image' />
+        <img src={image && `https://image.tmdb.org/t/p/original/${image}`} className='header_image' />
         {logo && <img src={`https://image.tmdb.org/t/p/original/${logo}`} className="header_logo" />}
       </div>
     </Link>
