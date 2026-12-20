@@ -1,6 +1,11 @@
-.single_user {
+.user {
     transition: all .3s ease-in-out;
     margin-bottom: 10px;
+}
+
+.user:hover {
+    transition: all .3s ease-in-out;
+    transform: scale(0.95);
 }
 
 .users_image {

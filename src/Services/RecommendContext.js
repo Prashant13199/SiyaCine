@@ -10,7 +10,6 @@ export const RecommendContext = createContext();
 export default function RecommendProvider(props) {
 
     const [number, setNumber] = useState(0)
-    const [nowPlayingNumber, setNowPlayingNumber] = useState(0)
     const [recommendation, setRecommendation] = useState([])
     const [favouriteData, setFavoriteData] = useState({})
     const [nowPlayingData, setNowPlayingData] = useState({})
@@ -29,7 +28,6 @@ export default function RecommendProvider(props) {
 
     useEffect(() => {
         setNumber(getRandomInt(0, favourite?.length))
-        setNowPlayingNumber(getRandomInt(0, nowPlaying?.length))
     }, [favourite])
 
     useEffect(() => {
@@ -37,8 +35,8 @@ export default function RecommendProvider(props) {
     }, [number])
 
     useEffect(() => {
-        setNowPlayingData(nowPlaying[nowPlayingNumber])
-    }, [nowPlayingNumber])
+        setNowPlayingData(nowPlaying[getRandomInt(0, nowPlaying?.length)])
+    }, [nowPlaying])
 
     const fetchRecommendation = async () => {
         try {

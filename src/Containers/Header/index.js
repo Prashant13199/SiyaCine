@@ -3,6 +3,8 @@ import { RecommendContext } from '../../Services/RecommendContext';
 import { useContext, useEffect, useState } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
+import useFetchContent from '../../hooks/useFetchContent';
+import { getRandomInt } from '../../Services/utlitities';
 
 export default function Header() {
 
@@ -16,7 +18,7 @@ export default function Header() {
       const { data } = await axios.get(
         `https://api.themoviedb.org/3/movie/${nowPlayingData?.id}?api_key=${process.env.REACT_APP_API_KEY}&language=en-US`
       );
-      setImage(window.innerWidth > 800 ? data?.backdrop_path : data?.poster_path);
+      setImage(data?.backdrop_path);
     }
     catch (e) {
       console.log(e)
@@ -38,13 +40,15 @@ export default function Header() {
   useEffect(() => {
     fetchDetails()
     fetchLogo()
-  }, [nowPlayingData])
+  }, [nowPlayingData?.id])
 
   return (
     <Link to={`/singlecontent/${nowPlayingData?.id}/movie/${nowPlayingData?.name || nowPlayingData?.title}`} style={{ textDecoration: 'none' }}>
       <div className='header'>
         <img src={image && `https://image.tmdb.org/t/p/original/${image}`} className='header_image' />
-        {logo && <img src={`https://image.tmdb.org/t/p/original/${logo}`} className="header_logo" />}
+        {logo && <div className='header_logo_box'>
+          <img src={`https://image.tmdb.org/t/p/original/${logo}`} className="header_logo" />
+        </div>}
       </div>
     </Link>
   )

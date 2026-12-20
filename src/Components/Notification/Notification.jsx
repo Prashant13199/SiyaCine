@@ -15,7 +15,7 @@ export default function Notification({ noti, handleClose }) {
     const [show, setShow] = useState(false);
 
     const removeNotification = () => {
-        database.ref(`/Users/${auth?.currentUser?.uid}/notifications/${noti.id}`)
+        database.ref(`/Users/${auth?.currentUser?.uid}/notifications/${noti.notiId}`)
             .remove().then(() => {
                 if (noti?.connection) {
                     database.ref(`Connections/${connectID}`).remove()

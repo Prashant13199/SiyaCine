@@ -45,7 +45,9 @@ export function makeid(length) {
 }
 
 export function addNotification(uid, id, text, poster) {
-    database.ref(`/Users/${uid}/notifications/${id}`).update({
+    const notiId = makeid(10)
+    database.ref(`/Users/${uid}/notifications/${notiId}`).update({
+        notiId: notiId,
         timestamp: Date.now(),
         byuid: auth?.currentUser?.uid,
         id: id,
