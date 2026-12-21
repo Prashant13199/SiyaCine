@@ -35,23 +35,26 @@
     border-radius: 20px !important;
 }
 
-@media only screen and (max-width: 660px) {
-    .header {
-        padding: 0px 5px;
-        height: 200px;
-    }
+.header_poster {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
 
-    .header_logo_box {
-        left: 20px;
-    }
+.header_poster_container {
+    position: relative;
+}
 
-    .header_logo {
-        height: 40px;
-        width: 80px;
-    }
+.header_actions_mobile {
+    position: absolute;
+    bottom: 10px;
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    padding: 0 10px;
+}
 
-    .header_actions_btn {
-        font-size: 12px !important;
-        padding: 4px 8px !important;
-    }
+.header_actions_btn_mobile {
+    border-radius: 20px !important;
+    width: 100%;
 }

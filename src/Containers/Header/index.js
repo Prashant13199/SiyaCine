@@ -15,6 +15,7 @@ export default function Header() {
   const history = useHistory()
 
   const [image, setImage] = useState('')
+  const [poster, setPoster] = useState('')
   const [logo, setLogo] = useState('')
   const [video, setVideo] = useState('')
   const [showImage, setShowImage] = useState(true)
@@ -27,6 +28,7 @@ export default function Header() {
         `https://api.themoviedb.org/3/movie/${nowPlayingData?.id}?api_key=${process.env.REACT_APP_API_KEY}&language=en-US`
       );
       setImage(data?.backdrop_path);
+      setPoster(data?.poster_path)
       setData(data);
     }
     catch (e) {
@@ -59,10 +61,21 @@ export default function Header() {
     }
   };
 
+  const fetchWatchList = () => {
+    database.ref(`/Users/${auth?.currentUser?.uid}/watchlist/${nowPlayingData?.id}`).once('value', snapshot => {
+      if (snapshot.val()) {
+        setWatchlist(true)
+      } else {
+        setWatchlist(false)
+      }
+    })
+  }
+
   useEffect(() => {
     fetchDetails()
     fetchLogo()
     fetchVideo()
+    fetchWatchList()
   }, [nowPlayingData?.id])
 
   useEffect(() => {
@@ -86,25 +99,34 @@ export default function Header() {
   }
 
   return (
-    <div className='header'>
-      {showImage ?
-        <>
-          {image &&
-            <img src={`https://image.tmdb.org/t/p/original/${image}`} className='header_image' />}
-        </> :
-        <ReactPlayer url={`https://www.youtube.com/watch?v=${video}`} width={'100%'} height={'100%'} playing={true} controls={false} muted={true} onEnded={() => setShowImage(true)} onError={() => setShowImage(true)} />}
-      <div className='header_logo_box'>
-        {image && logo &&
-          <img src={`https://image.tmdb.org/t/p/original/${logo}`} className="header_logo" />
-        }
-        <div className='header_actions'>
-          <Button onClick={handleWatchlist} className='header_actions_btn' variant='contained' color='warning'>{watchlist ? "In Watchlist" : "Add to Watchlist"}</Button>
-          <Button className='header_actions_btn' variant='contained' color='warning' onClick={() => history.push(`/singlecontent/${nowPlayingData?.id}/movie/${nowPlayingData?.name || nowPlayingData?.title}`)}>More Info</Button>
+    <>
+      <div className='header pc'>
+        {showImage ?
+          <>
+            {image &&
+              <img src={`https://image.tmdb.org/t/p/original/${image}`} className='header_image' />}
+          </> :
+          <ReactPlayer url={`https://www.youtube.com/watch?v=${video}`} width={'100%'} height={'100%'} playing={true} controls={false} muted={true} onEnded={() => setShowImage(true)} onError={() => setShowImage(true)} />}
+        <div className='header_logo_box'>
+          {image && logo &&
+            <img src={`https://image.tmdb.org/t/p/original/${logo}`} className="header_logo" />
+          }
+          {image && <div className='header_actions'>
+            <Button size='large' onClick={handleWatchlist} className='header_actions_btn' variant='contained' color='warning'>{watchlist ? "In Watchlist" : "Add to Watchlist"}</Button>
+            <Button size='large' className='header_actions_btn' variant='contained' color='warning' onClick={() => history.push(`/singlecontent/${nowPlayingData?.id}/movie/${nowPlayingData?.name || nowPlayingData?.title}`)}>More Info</Button>
+          </div>}
+        </div>
+        {!image && <div className="loading">
+          <CircularProgress color='warning' />
+        </div>}
+      </div>
+      <div className='header_poster_container mobile'>
+        <img src={`https://image.tmdb.org/t/p/original/${poster}`} className='header_poster' />
+        <div className='header_actions_mobile'>
+          <Button size='large' onClick={handleWatchlist} className='header_actions_btn_mobile' variant='contained' color='warning'>{watchlist ? "Added to Watchlist" : "Add to Watchlist"}</Button>
+          <Button size='large' className='header_actions_btn_mobile' variant='contained' color='warning' onClick={() => history.push(`/singlecontent/${nowPlayingData?.id}/movie/${nowPlayingData?.name || nowPlayingData?.title}`)}>More Info</Button>
         </div>
       </div>
-      {!image && <div className="loading">
-        <CircularProgress color='warning' />
-      </div>}
-    </div>
+    </>
   )
 }
