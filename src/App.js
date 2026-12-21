@@ -18,8 +18,9 @@ import { auth, database } from './firebase';
 import PlayerProvider from './Services/PlayerContext';
 import Player from './Containers/Player/Player';
 import RecommendProvider from './Services/RecommendContext';
-import Discover from './Pages/Discover';
 import Feed from './Pages/Feed';
+import Movie from './Pages/Movie';
+import Tv from './Pages/Tv';
 
 function App() {
 
@@ -96,8 +97,11 @@ function App() {
                 <Route path="/feed">
                   <Feed scrollTop={scrollTop} />
                 </Route>
-                <Route path="/discover">
-                  <Discover scrollTop={scrollTop} />
+                <Route path="/movie">
+                  <Movie scrollTop={scrollTop} />
+                </Route>
+                <Route path="/tv">
+                  <Tv scrollTop={scrollTop} />
                 </Route>
                 <Route path="/search">
                   <Search scrollTop={scrollTop} />

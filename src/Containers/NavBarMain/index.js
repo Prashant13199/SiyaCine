@@ -16,7 +16,8 @@ import Notification from '../../Components/Notification/Notification';
 import { HiOutlineHome } from "react-icons/hi2";
 import { MdOutlineFeed } from "react-icons/md";
 import { capitalizeWords } from '../../Services/utlitities';
-import { RxGlobe } from "react-icons/rx";
+import { MdOutlineMovie } from "react-icons/md";
+import { IoMdTv } from "react-icons/io";
 import { GoSearch } from "react-icons/go";
 
 export default function NavBarMain({ top, scrollTop }) {
@@ -149,19 +150,21 @@ export default function NavBarMain({ top, scrollTop }) {
               : <h3 className='navbartitle'>{routeName}</h3>}
           </div>
           {auth?.currentUser?.uid ?
-            <>
-              {notifications?.length !== 0 && <Nav>
-                <NavLink onClick={() => {
+            <div className='navbar_right'>
+              {notifications?.length !== 0 &&
+                <div className='nav_notification' onClick={() => {
                   if (notifications?.length) {
                     handleShow2()
                   }
-                }} to='#' exact={true} style={{ textDecoration: 'none', color: theme.palette.text.primary, marginRight: '10px' }} activeStyle={{ opacity: 1, color: show2 ? theme.palette.warning.main : theme.palette.text.primary }}>
+                }}>
                   <Badge badgeContent={notifications?.length} color="warning">
                     <HiOutlineBell className='nav_icon' />
                   </Badge>
-                </NavLink>
-              </Nav>}
-            </>
+                </div>}
+              {auth?.currentUser?.uid && <NavLink exact={true} onClick={scrollTop} to='/profile'>
+                <img alt="" src={currentPhoto ?? `https://api.dicebear.com/8.x/fun-emoji/svg?seed=loading?size=96`} className={location.pathname === '/profile' ? 'navbar__img_active' : 'navbar__img'} />
+              </NavLink>}
+            </div>
             :
             <Nav>
               <Button variant='contained' size='small' color="warning" style={{ marginLeft: '5px' }} onClick={handleShow}>Login</Button>
@@ -171,19 +174,23 @@ export default function NavBarMain({ top, scrollTop }) {
       </Navbar>
       <Navbar className='navbar_back' fixed='bottom'>
         <div className={`${location.pathname === '/' && 'slider slide-to-home' ||
+          location.pathname === '/movie' && 'slider slide-to-movie' ||
+          location.pathname === '/tv' && 'slider slide-to-tv' ||
           location.pathname === '/search' && 'slider slide-to-search' ||
-          location.pathname === '/feed' && 'slider slide-to-feed' ||
-          location.pathname === '/discover' && 'slider slide-to-discover' ||
-          location.pathname === '/profile' && 'slider slide-to-profile'}`
+          location.pathname === '/feed' && 'slider slide-to-feed'}`
         }></div>
 
         <NavLink onClick={scrollTop} to='/' activeClassName="navlinkActive" className="navlink" exact={true} >
           <HiOutlineHome className='nav_icon' />
           Home
         </NavLink>
-        <NavLink onClick={scrollTop} to='/discover' activeClassName="navlinkActive" className="navlink" exact={true} >
-          <RxGlobe className='nav_icon' />
-          Discover
+        <NavLink onClick={scrollTop} to='/movie' activeClassName="navlinkActive" className="navlink" exact={true} >
+          <MdOutlineMovie className='nav_icon' />
+          Movie
+        </NavLink>
+        <NavLink onClick={scrollTop} to='/tv' activeClassName="navlinkActive" className="navlink" exact={true} >
+          <IoMdTv className='nav_icon' />
+          TV
         </NavLink>
         <NavLink onClick={scrollTop} to='/search' activeClassName="navlinkActive" className="navlink" exact={true}>
           <GoSearch className='nav_icon' />
@@ -193,10 +200,7 @@ export default function NavBarMain({ top, scrollTop }) {
           <MdOutlineFeed className='nav_icon' />
           Feed
         </NavLink>}
-        {auth?.currentUser?.uid && <NavLink className="navlink" exact={true} onClick={scrollTop} to='/profile' activeClassName="navlinkActive">
-          <img alt="" src={currentPhoto ?? `https://api.dicebear.com/8.x/fun-emoji/svg?seed=loading?size=96`} className={'navbar__img'} />
-          You
-        </NavLink>}
+
       </Navbar>
     </>
   )

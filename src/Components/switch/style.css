@@ -15,11 +15,11 @@
     transition: transform 0.3s ease-in-out;
 }
 
-.slide-to-movie {
+.slide-to-smovie {
     transform: translateX(0);
 }
 
-.slide-to-tv {
+.slide-to-stv {
     transform: translateX(100%);
 }
 

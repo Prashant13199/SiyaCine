@@ -2,15 +2,24 @@ import './style.css';
 import { RecommendContext } from '../../Services/RecommendContext';
 import { useContext, useEffect, useState } from 'react';
 import axios from 'axios';
-import { Link } from 'react-router-dom';
-import { CircularProgress } from '@mui/material';
+import { Button, CircularProgress } from '@mui/material';
+import ReactPlayer from 'react-player';
+import { useHistory } from 'react-router-dom';
+import { auth, database } from '../../firebase';
+
 
 export default function Header() {
 
   const { nowPlayingData } = useContext(RecommendContext);
 
+  const history = useHistory()
+
   const [image, setImage] = useState('')
   const [logo, setLogo] = useState('')
+  const [video, setVideo] = useState('')
+  const [showImage, setShowImage] = useState(true)
+  const [watchlist, setWatchlist] = useState(false)
+  const [data, setData] = useState([])
 
   const fetchDetails = async () => {
     try {
@@ -18,6 +27,7 @@ export default function Header() {
         `https://api.themoviedb.org/3/movie/${nowPlayingData?.id}?api_key=${process.env.REACT_APP_API_KEY}&language=en-US`
       );
       setImage(data?.backdrop_path);
+      setData(data);
     }
     catch (e) {
       console.log(e)
@@ -36,22 +46,65 @@ export default function Header() {
     }
   }
 
+  const fetchVideo = async () => {
+    try {
+      const { data } = await axios.get(
+        `https://api.themoviedb.org/3/${'movie'}/${nowPlayingData?.id}/videos?api_key=${process.env.REACT_APP_API_KEY}&language=en-US`
+      );
+      const vid = data?.results?.reverse().filter((data) => data?.type === 'Trailer')
+      setVideo(vid[0].key)
+    }
+    catch (e) {
+      console.log(e)
+    }
+  };
+
   useEffect(() => {
     fetchDetails()
     fetchLogo()
+    fetchVideo()
   }, [nowPlayingData?.id])
 
+  useEffect(() => {
+    setTimeout(() => {
+      setShowImage(false)
+    }, 3000);
+  }, [])
+
+  const handleWatchlist = () => {
+    if (!watchlist) {
+      database.ref(`/Users/${auth?.currentUser?.uid}/watchlist/${nowPlayingData?.id}`).set({
+        id: nowPlayingData?.id, data: data, type: "movie", timestamp: Date.now()
+      }).then(() => {
+        setWatchlist(true)
+      }).catch((e) => console.log(e))
+    } else {
+      database.ref(`/Users/${auth?.currentUser?.uid}/watchlist/${nowPlayingData?.id}`).remove().then(() => {
+        setWatchlist(false)
+      }).catch((e) => console.log(e))
+    }
+  }
+
   return (
-    <Link to={`/singlecontent/${nowPlayingData?.id}/movie/${nowPlayingData?.name || nowPlayingData?.title}`} style={{ textDecoration: 'none' }}>
-      <div className='header'>
-        {image && <img src={`https://image.tmdb.org/t/p/original/${image}`} className='header_image' />}
-        {image && logo && <div className='header_logo_box'>
+    <div className='header'>
+      {showImage ?
+        <>
+          {image &&
+            <img src={`https://image.tmdb.org/t/p/original/${image}`} className='header_image' />}
+        </> :
+        <ReactPlayer url={`https://www.youtube.com/watch?v=${video}`} width={'100%'} height={'100%'} playing={true} controls={false} muted={true} onEnded={() => setShowImage(true)} onError={() => setShowImage(true)} />}
+      <div className='header_logo_box'>
+        {image && logo &&
           <img src={`https://image.tmdb.org/t/p/original/${logo}`} className="header_logo" />
-        </div>}
-        {!image && <div className="loading">
-          <CircularProgress color='warning' />
-        </div>}
+        }
+        <div className='header_actions'>
+          <Button onClick={handleWatchlist} className='header_actions_btn' variant='contained' color='warning'>{watchlist ? "In Watchlist" : "Add to Watchlist"}</Button>
+          <Button className='header_actions_btn' variant='contained' color='warning' onClick={() => history.push(`/singlecontent/${nowPlayingData?.id}/movie/${nowPlayingData?.name || nowPlayingData?.title}`)}>More Info</Button>
+        </div>
       </div>
-    </Link>
+      {!image && <div className="loading">
+        <CircularProgress color='warning' />
+      </div>}
+    </div>
   )
 }
