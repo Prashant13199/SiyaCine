@@ -108,8 +108,10 @@ export default function NavBarMain({ top, scrollTop }) {
       setRouteName(capitalizeWords(location.pathname.split('/')[4]))
     } else if (location.pathname?.includes('/language')) {
       setRouteName(location.pathname.split('/')[4])
-    } else if (location.pathname?.includes('/discover')) {
-      setRouteName('Discover')
+    } else if (location.pathname?.includes('/movie')) {
+      setRouteName('Movie')
+    } else if (location.pathname?.includes('/tv')) {
+      setRouteName('TV')
     } else if (location.pathname?.includes('/feed')) {
       setRouteName('Feed')
     } else if (location.pathname?.includes('/search')) {
