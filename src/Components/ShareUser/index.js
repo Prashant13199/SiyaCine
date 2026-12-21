@@ -6,11 +6,13 @@ import CloseIcon from '@mui/icons-material/Close';
 import { IconButton, TextField, Button } from '@mui/material';
 import { useTheme } from '@mui/material';
 import './style.css'
+import { timeDifference } from '../../Services/time';
 
 export default function ShareUser({ user, index, setMessage, setSnackBar, id, data, type, handleClose2 }) {
 
     const [connected, setConnected] = useState(false)
     const [show, setShow] = useState(false);
+    const lastActive = useFetchUserDetails(user.uid, 'lastActive')
 
     const currentUsername = useFetchUserDetails(auth?.currentUser?.uid, 'username')
     const connectID = [auth?.currentUser?.uid, user.uid].sort().join(':')
@@ -26,14 +28,14 @@ export default function ShareUser({ user, index, setMessage, setSnackBar, id, da
     const theme = useTheme()
 
     useEffect(() => {
-        database.ref(`/Connections/${connectID}/connected`).on('value', snapshot => {
+        database.ref(`/Connections/${connectID}/connected`).once('value', snapshot => {
             if (snapshot.val()) {
                 setConnected(true)
             } else {
                 setConnected(false)
             }
         })
-    }, [])
+    }, [connectID])
 
     const handleSend = (user, name) => {
         database.ref(`/Users/${user}/suggestions/${id}`).update({
@@ -92,8 +94,11 @@ export default function ShareUser({ user, index, setMessage, setSnackBar, id, da
                 <div>
                     <img src={user.photo ?? `https://api.dicebear.com/9.x/dylan/svg?seed=${user.username}?size=96`} className="share_user_image" />
                 </div>
-                <div className='share_user_username'>
-                    {user.username.split('@')[0]}
+                <div className='share_user_right'>
+                    <div className='share_user_username'>
+                        {user.username.split('@')[0]}
+                    </div>
+                    <div className='share_user_lastActive'>{timeDifference(new Date(), new Date(lastActive))}</div>
                 </div>
             </div>
         </>

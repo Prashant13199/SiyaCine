@@ -19,3 +19,35 @@
 .commentTextArea:focus {
     outline: none;
 }
+
+.share_user_lastActive {
+    color: #8e8e93;
+    font-size: 13px;
+}
+
+.share_user_right {
+    margin-left: 10px;
+}
+
+.share_user {
+    display: flex;
+    cursor: pointer;
+    margin: 10px;
+    align-items: center;
+}
+
+.share_user_image {
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.share_user_username {
+    opacity: 1;
+    font-size: 20px;
+}
+
+.share_user_username:hover {
+    color: rgb(255, 167, 38);
+}
