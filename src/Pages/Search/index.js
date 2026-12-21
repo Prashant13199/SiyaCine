@@ -53,7 +53,7 @@ export default function Search({ scrollTop }) {
     }
 
     const fetchRecentlySearched = () => {
-        database.ref(`/Searched`).limitToLast(24).orderByChild('timestamp').on('value', snapshot => {
+        database.ref(`/Searched`).limitToLast(24).orderByChild('timestamp').once('value', snapshot => {
             let arr = []
             snapshot.forEach((snap) => {
                 arr.push(snap.val())
