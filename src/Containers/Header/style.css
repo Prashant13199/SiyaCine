@@ -1,60 +1,40 @@
-.header {
-    padding: 0px 40px;
-    position: relative;
-    height: 575px;
-}
-
-.header_image {
+.slider-container {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 20px;
-    object-position: top;
+    overflow: hidden;
+    border-radius: 12px;
+    padding: 10px 0;
 }
 
-.header_logo_box {
-    position: absolute;
-    bottom: 10px;
-    left: 60px;
-}
-
-.header_logo {
-    height: 150px;
-    width: 250px;
-    object-fit: contain;
-}
-
-.header_actions {
+.slider-track {
     display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 10px;
+    width: calc(250px * 8);
+    animation: scroll 24s linear infinite;
 }
 
-.header_actions_btn {
-    border-radius: 20px !important;
+.slider-track:hover {
+    animation-play-state: paused;
 }
 
-.header_poster {
-    width: 100%;
+.slider-track img {
+    width: 500px;
     height: auto;
+    object-fit: cover;
+    margin: 0 5px;
     border-radius: 10px;
 }
 
-.header_poster_container {
-    position: relative;
+@keyframes scroll {
+    0% {
+        transform: translateX(0%);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
 }
 
-.header_actions_mobile {
-    position: absolute;
-    bottom: 10px;
-    display: flex;
-    gap: 10px;
-    width: 100%;
-    padding: 0 10px;
-}
-
-.header_actions_btn_mobile {
-    border-radius: 20px !important;
-    width: 100%;
+@media only screen and (max-width: 660px) {
+    .slider-track img {
+        width: 300px;
+    }
 }
