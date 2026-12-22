@@ -7,6 +7,7 @@ import { IconButton, TextField, Button } from '@mui/material';
 import { useTheme } from '@mui/material';
 import './style.css'
 import { timeDifference } from '../../Services/time';
+import { addNotification, makeid } from '../../Services/utlitities';
 
 export default function ShareUser({ user, index, setMessage, setSnackBar, id, data, type, handleClose2 }) {
 
@@ -47,17 +48,7 @@ export default function ShareUser({ user, index, setMessage, setSnackBar, id, da
             timestamp: Date.now(),
             comment: comment
         }).then(() => {
-            database.ref(`/Users/${user}/notifications/${id}`).update({
-                timestamp: Date.now(),
-                by: currentUsername,
-                byuid: auth?.currentUser?.uid,
-                id: id,
-                text: `${currentUsername} suggested you to watch ${data.name || data.title || data.original_name}`,
-                type: type,
-                poster: data.poster_path,
-                comment: comment,
-                name: data.name || data.title || data.original_name
-            })
+            addNotification(user, id, `${currentUsername} suggested you to watch ${data.name || data.title || data.original_name}`, data.poster_path, false, type, `${data.name || data.title || data.original_name}`, false)
             setComment('')
             handleClose2()
             setMessage(`Suggested to ${name?.split('@')[0]}`)

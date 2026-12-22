@@ -42,10 +42,3 @@
 .feed_comment_delete:hover {
     color: red;
 }
-
-@media only screen and (max-width: 660px) {
-    .feed_comment_user_image {
-        width: 30px;
-        height: 30px;
-    }
-}

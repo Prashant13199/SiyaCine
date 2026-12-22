@@ -23,7 +23,7 @@ export default function AddFeedComment({ feed, refresh, setRefresh }) {
                 setRefresh(!refresh)
                 setInput('')
                 if (auth?.currentUser?.uid !== feed?.uid) {
-                    addNotification(feed?.uid, feed?.id, `${currentUsername} commented ${input} on your feed`, feed?.photo)
+                    addNotification(feed?.uid, feed?.id, `${currentUsername} commented ${input} on your feed`, feed?.photo, true, feed?.type, feed?.title)
                 }
             }).catch((e) => console.log(e))
         }

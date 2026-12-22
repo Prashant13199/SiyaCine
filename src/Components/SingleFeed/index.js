@@ -71,7 +71,7 @@ export default function SingleFeed({ feed, refresh, setRefresh }) {
             }).then(() => {
                 setLike(true)
                 if (auth?.currentUser?.uid !== feed?.uid) {
-                    addNotification(feed?.uid, feed?.id, `${currentUsername} liked your feed`, feed?.photo)
+                    addNotification(feed?.uid, feed?.id, `${currentUsername} liked your feed`, feed?.photo, true, feed?.type, feed?.title)
                 }
             }).catch((e) => console.log(e));
         }

@@ -110,6 +110,22 @@
     border-radius: 4px;
 }
 
+.suggestion_note {
+    background-color: rgb(30, 30, 30);
+    padding: 20px;
+    border-radius: 20px;
+    margin: 20px 0;
+}
+
+.suggestion_actions {
+    margin: 10px 0px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
 @media only screen and (max-width: 660px) {
     .poster_scroll {
         height: 180px;

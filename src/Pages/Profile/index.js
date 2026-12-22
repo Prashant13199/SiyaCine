@@ -297,17 +297,23 @@ export default function Profile({ scrollTop }) {
                 <div className='profile_genres'>
                   {dbGenre?.map((g) => { return <div key={g.id} className='genrelist'>{g.name}</div> })} <div onClick={handleShowGenre} className='genrelist pointer'>{dbGenre?.length > 0 ? <EditIcon fontSize='small' /> : <><AddIcon fontSize='small' /> Add Genre</>}</div>
                 </div>
+                <Premium premium={premium} />
                 <div className='profile_actions'>
-                  <Premium premium={premium} />
                   <Tooltip title={publicAcc ? "Switch to Private" : 'Switch to Public'}>
-                    <IconButton style={{ backgroundColor: theme.palette.action.disabledBackground, marginLeft: '10px' }} onClick={() => handlePublic()}>
-                      {publicAcc ? <LockOpenIcon /> : <LockIcon color="warning" />}
-                    </IconButton>
+                    <div className='iconBox'>
+                      <IconButton style={{ backgroundColor: theme.palette.action.disabledBackground }} onClick={() => handlePublic()}>
+                        {publicAcc ? <LockOpenIcon /> : <LockIcon color="warning" />}
+                      </IconButton>
+                      <div className='iconText'>{publicAcc ? "Public" : 'Private'}</div>
+                    </div>
                   </Tooltip>
                   <Tooltip title={'Logout'}>
-                    <IconButton style={{ backgroundColor: theme.palette.action.disabledBackground, marginLeft: '10px' }} onClick={() => handleShowLogout()}>
-                      <LogoutIcon />
-                    </IconButton>
+                    <div className='iconBox'>
+                      <IconButton style={{ backgroundColor: theme.palette.action.disabledBackground }} onClick={() => handleShowLogout()}>
+                        <LogoutIcon />
+                      </IconButton>
+                      <div className='iconText'>Logout</div>
+                    </div>
                   </Tooltip>
                 </div>
               </div>

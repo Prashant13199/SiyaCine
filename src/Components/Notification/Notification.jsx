@@ -4,6 +4,7 @@ import useFetchUserDetails from '../../hooks/useFetchUserDetails'
 import { Link } from 'react-router-dom/cjs/react-router-dom.min'
 import { auth, database } from '../../firebase'
 import { timeDifference } from '../../Services/time';
+import { makeid } from '../../Services/utlitities'
 
 export default function Notification({ noti, handleClose }) {
 
@@ -12,10 +13,8 @@ export default function Notification({ noti, handleClose }) {
     const connectID = [auth?.currentUser?.uid, noti?.byuid].sort().join(':')
     const currentUsername = useFetchUserDetails(auth?.currentUser?.uid, 'username')
 
-    const [show, setShow] = useState(false);
-
     const removeNotification = () => {
-        database.ref(`/Users/${auth?.currentUser?.uid}/notifications/${noti.notiId}`)
+        database.ref(`/Users/${auth?.currentUser?.uid}/notifications/${noti?.connection ? noti.id : noti.notiId}`)
             .remove().then(() => {
                 if (noti?.connection) {
                     database.ref(`Connections/${connectID}`).remove()
@@ -31,12 +30,14 @@ export default function Notification({ noti, handleClose }) {
             connected: true,
             requested: false
         }).then(() => {
-            console.log('Connection accepted')
-            database.ref(`/Users/${noti?.byuid}/notifications/${auth?.currentUser?.uid}`).update({
+            console.log('Connection accepted');
+            const notiId = makeid(10);
+            database.ref(`/Users/${noti?.byuid}/notifications/${notiId}`).update({
+                notiId: notiId,
                 timestamp: Date.now(),
                 by: currentUsername,
                 byuid: auth?.currentUser?.uid,
-                id: auth?.currentUser?.uid,
+                id: notiId,
                 text: `${currentUsername} accepted your connection request`,
             }).then(() => {
                 database.ref(`/Users/${auth?.currentUser?.uid}/notifications/${noti.id}`).remove()
@@ -56,7 +57,6 @@ export default function Notification({ noti, handleClose }) {
                         {noti.text} <span className='noti_time'>{timeDifference(new Date(), new Date(noti.timestamp))}</span>
                         <div className='notification_btns'>
                             {noti?.connection && <div onClick={acceptConnection} className='notification_accept'>accept</div>}
-                            {noti?.comment && <div onClick={() => setShow(!show)} className='notification_delete'>note&nbsp;&nbsp;</div>}
                             <div onClick={removeNotification} className='notification_delete'>{noti?.connection ? 'decline' : 'clear'}</div>
                         </div>
                     </div>
@@ -65,12 +65,6 @@ export default function Notification({ noti, handleClose }) {
                     <img src={noti.poster ? `https://image.tmdb.org/t/p/w342/${noti.poster}` : "https://moviereelist.com/wp-content/uploads/2019/07/poster-placeholder.jpg"} className='notification_poster' />
                 </Link>}
             </div>
-            {show && <div className='noti_comment'>
-                <div>
-                    <span className='suggestionNoteText'>Note:</span> {noti?.comment}
-                </div>
-                <div onClick={() => setShow(!show)} className='notification_delete'>{'close'}</div>
-            </div>}
         </>
     )
 }

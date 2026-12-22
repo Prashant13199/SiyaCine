@@ -44,7 +44,7 @@ export function makeid(length) {
     return result;
 }
 
-export function addNotification(uid, id, text, poster) {
+export function addNotification(uid, id, text, poster, feed, type, name) {
     const notiId = makeid(10)
     database.ref(`/Users/${uid}/notifications/${notiId}`).update({
         notiId: notiId,
@@ -53,7 +53,9 @@ export function addNotification(uid, id, text, poster) {
         id: id,
         text: text,
         poster: poster,
-        feed: true
+        feed: feed,
+        type: type,
+        name: name
     }).catch((e) => console.log(e))
 }
 

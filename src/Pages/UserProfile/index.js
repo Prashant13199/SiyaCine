@@ -17,6 +17,7 @@ import PersonAddAlt1Icon from '@mui/icons-material/PersonAddAlt1';
 import PersonRemoveAlt1Icon from '@mui/icons-material/PersonRemoveAlt1';
 import ConnectionUser from '../../Components/ConnectionUser'
 import { timeDifference } from '../../Services/time';
+import { makeid } from '../../Services/utlitities'
 
 export default function UserProfile({ scrollTop }) {
 
@@ -148,7 +149,9 @@ export default function UserProfile({ scrollTop }) {
         connected: true,
         requested: false
       }).then(() => {
-        database.ref(`/Users/${uid}/notifications/${auth?.currentUser?.uid}`).update({
+        const notiId = makeid(10)
+        database.ref(`/Users/${uid}/notifications/${notiId}`).update({
+          notiId: notiId,
           timestamp: Date.now(),
           by: currentUsername,
           byuid: auth?.currentUser?.uid,

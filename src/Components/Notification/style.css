@@ -11,8 +11,8 @@
 }
 
 .notification_image {
-    height: 45px;
-    width: 45px;
+    height: 40px;
+    width: 40px;
     border-radius: 50%;
     object-fit: cover;
 }
@@ -74,11 +74,6 @@
 }
 
 @media only screen and (max-width: 660px) {
-    .notification_image {
-        width: 35px;
-        height: 35px;
-    }
-
     .notification_right {
         font-size: 14px;
     }

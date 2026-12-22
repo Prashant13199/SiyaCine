@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react'
 import './style.css'
 import { useHistory } from 'react-router-dom'
 import { auth, database } from '../../firebase';
-import DeleteIcon from '@mui/icons-material/Delete';
-import { Button } from '@mui/material'
+import { AiOutlineDelete } from "react-icons/ai";
+import { Tooltip } from '@mui/material'
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { getCurrentDate, getRelativeDateString } from '../../Services/time';
@@ -12,6 +12,8 @@ import { IconButton } from '@mui/material';
 import { useTheme } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { getTimeLeft } from '../../Services/utlitities';
+import { IoIosAdd } from "react-icons/io";
+import { LuNotepadText } from "react-icons/lu";
 
 export default function SingleContentScroll({ data, type, by, byuid, id, recom, userid, trending, index, comment }) {
 
@@ -74,14 +76,28 @@ export default function SingleContentScroll({ data, type, by, byuid, id, recom, 
     }
   }
 
+  const addToList = () => {
+    database.ref(`/Users/${auth?.currentUser?.uid}/watchlist/${id}`).update({
+      data: data,
+      type: type,
+      id: id,
+      timestamp: Date.now()
+    }).then(() => {
+      removeSuggestion()
+    }).catch((e) => {
+      console.log(e)
+    })
+  }
+
   return show && data?.poster_path && (
     <>
       <Modal size='md' show={show2} onHide={() => setShow2(false)} centered>
         <Modal.Body style={{ backgroundColor: theme.palette.background.default }}>
           <div className='modal_header'>
-            {comment}
+            <h2>Suggestion Note</h2>
             <IconButton onClick={() => setShow2(false)}><CloseIcon style={{ color: 'red' }} /></IconButton>
           </div>
+          <div className='suggestion_note'>{comment}</div>
         </Modal.Body>
       </Modal>
       <div className='single_content_scroll'>
@@ -101,8 +117,32 @@ export default function SingleContentScroll({ data, type, by, byuid, id, recom, 
           <div className='user'>
             <Link style={{ textDecoration: 'none', marginLeft: '5px', color: 'rgb(255, 167, 38)' }} to={`/user/${byuid}`}>{by?.split('@')[0]}</Link>
           </div>
-          <Button startIcon={<DeleteIcon />} size='small' onClick={() => removeSuggestion()} className='button_suggestion' variant='contained'>remove</Button>
-          {comment && <div onClick={() => setShow2(true)} className='suggestioncomment'>suggestion note</div>}
+          <div className='suggestion_actions'>
+            <Tooltip title={"Add"}>
+              <div className='iconBox'>
+                <IconButton style={{ backgroundColor: theme.palette.action.disabledBackground }} onClick={addToList}>
+                  <IoIosAdd />
+                </IconButton>
+                <div className='iconText'>Add to list</div>
+              </div>
+            </Tooltip>
+            {comment && <Tooltip title={"Note"}>
+              <div className='iconBox'>
+                <IconButton style={{ backgroundColor: theme.palette.action.disabledBackground }} onClick={() => setShow2(true)}>
+                  <LuNotepadText />
+                </IconButton>
+                <div className='iconText'>Note</div>
+              </div>
+            </Tooltip>}
+            <Tooltip title={"Delete"}>
+              <div className='iconBox'>
+                <IconButton style={{ backgroundColor: theme.palette.action.disabledBackground }} onClick={removeSuggestion}>
+                  <AiOutlineDelete />
+                </IconButton>
+                <div className='iconText'>Delete</div>
+              </div>
+            </Tooltip>
+          </div>
         </div>}
         {userid && <>
           {duration > 0 && <div className='watchprogress'>
