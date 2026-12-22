@@ -10,8 +10,6 @@ export default function FeedComment({ data }) {
     const username = useFetchUserDetails(data?.uid, "username")
     const photo = useFetchUserDetails(data?.uid, "photo")
 
-    console.log(data)
-
     const removeComment = () => {
         database.ref(`Feeds/${data?.feedId}/comments/${data?.id}`)
             .remove()

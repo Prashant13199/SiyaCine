@@ -13,8 +13,6 @@ export default function Notification({ noti, handleClose }) {
     const connectID = [auth?.currentUser?.uid, noti?.byuid].sort().join(':')
     const currentUsername = useFetchUserDetails(auth?.currentUser?.uid, 'username')
 
-    console.log(noti)
-
     const removeNotification = () => {
         database.ref(`/Users/${auth?.currentUser?.uid}/notifications/${noti.id}`)
             .remove().then(() => {
