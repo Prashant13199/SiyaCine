@@ -19,7 +19,7 @@ export default function useFetchDBData(uid, data) {
                 setContent(arr)
             })
         } else {
-            database.ref(`/Users/${uid}/${data}`).orderByChild('timestamp').once('value', snapshot => {
+            database.ref(`/Users/${uid}/${data}`).orderByChild('timestamp').on('value', snapshot => {
                 let arr = []
                 snapshot?.forEach((snap) => {
                     if (snap.key !== "series" && snap.val()?.id && snap.val()?.data) {

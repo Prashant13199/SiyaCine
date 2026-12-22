@@ -13,8 +13,10 @@ export default function Notification({ noti, handleClose }) {
     const connectID = [auth?.currentUser?.uid, noti?.byuid].sort().join(':')
     const currentUsername = useFetchUserDetails(auth?.currentUser?.uid, 'username')
 
+    console.log(noti)
+
     const removeNotification = () => {
-        database.ref(`/Users/${auth?.currentUser?.uid}/notifications/${noti?.connection ? noti.id : noti.notiId}`)
+        database.ref(`/Users/${auth?.currentUser?.uid}/notifications/${noti.id}`)
             .remove().then(() => {
                 if (noti?.connection) {
                     database.ref(`Connections/${connectID}`).remove()
@@ -31,13 +33,11 @@ export default function Notification({ noti, handleClose }) {
             requested: false
         }).then(() => {
             console.log('Connection accepted');
-            const notiId = makeid(10);
-            database.ref(`/Users/${noti?.byuid}/notifications/${notiId}`).update({
-                notiId: notiId,
+            database.ref(`/Users/${noti?.byuid}/notifications/${auth?.currentUser?.uid}`).update({
                 timestamp: Date.now(),
                 by: currentUsername,
                 byuid: auth?.currentUser?.uid,
-                id: notiId,
+                id: auth?.currentUser?.uid,
                 text: `${currentUsername} accepted your connection request`,
             }).then(() => {
                 database.ref(`/Users/${auth?.currentUser?.uid}/notifications/${noti.id}`).remove()

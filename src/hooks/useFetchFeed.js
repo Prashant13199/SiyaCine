@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react'
 import { database } from '../firebase'
 
-export default function useFetchFeed(type, id, refresh) {
+export default function useFetchFeed(type, id) {
 
     const [content, setContent] = useState([])
     const [loading, setLoading] = useState(true)
 
     useEffect(() => {
         if (type === "feed") {
-            database.ref(`/Feeds`).orderByChild("timestamp").once('value', snapshot => {
+            database.ref(`/Feeds`).orderByChild("timestamp").on('value', snapshot => {
                 let arr = []
                 snapshot?.forEach((snap) => {
                     arr.push(snap.val())
@@ -17,7 +17,7 @@ export default function useFetchFeed(type, id, refresh) {
                 setLoading(false)
             })
         } else {
-            database.ref(`/Feeds/${id}/${type}`).orderByChild("timestamp").once('value', snapshot => {
+            database.ref(`/Feeds/${id}/${type}`).orderByChild("timestamp").on('value', snapshot => {
                 let arr = []
                 snapshot?.forEach((snap) => {
                     arr.push(snap.val())
@@ -26,7 +26,7 @@ export default function useFetchFeed(type, id, refresh) {
                 setLoading(false)
             })
         }
-    }, [refresh, type, id])
+    }, [type, id])
 
     return [content, loading];
 }

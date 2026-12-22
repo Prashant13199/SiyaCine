@@ -5,7 +5,7 @@ import { auth, database } from '../../firebase';
 import { addNotification, makeid } from '../../Services/utlitities';
 import useFetchUserDetails from '../../hooks/useFetchUserDetails';
 
-export default function AddFeedComment({ feed, refresh, setRefresh }) {
+export default function AddFeedComment({ feed }) {
 
     const [input, setInput] = useState('');
     const currentUsername = useFetchUserDetails(auth?.currentUser?.uid, "username");
@@ -18,12 +18,12 @@ export default function AddFeedComment({ feed, refresh, setRefresh }) {
                 uid: auth?.currentUser?.uid,
                 timestamp: Date.now(),
                 feedId: feed?.id,
-                id: id
+                id: id,
+                feeduid: feed?.uid
             }).then(() => {
-                setRefresh(!refresh)
                 setInput('')
                 if (auth?.currentUser?.uid !== feed?.uid) {
-                    addNotification(feed?.uid, feed?.id, `${currentUsername} commented ${input} on your feed`, feed?.photo, true, feed?.type, feed?.title)
+                    addNotification(feed?.uid, id, `${currentUsername} commented ${input} on your feed`, feed?.photo, true, feed?.type, feed?.title)
                 }
             }).catch((e) => console.log(e))
         }

@@ -18,7 +18,7 @@ import { VscWarning } from "react-icons/vsc";
 import AddFeedComment from '../AddFeedComment';
 import FeedComment from '../FeedComment';
 
-export default function SingleFeed({ feed, refresh, setRefresh }) {
+export default function SingleFeed({ feed }) {
 
     const history = useHistory()
     const [like, setLike] = useState(false)
@@ -26,8 +26,8 @@ export default function SingleFeed({ feed, refresh, setRefresh }) {
     const photo = useFetchUserDetails(feed.uid, 'photo')
     const username = useFetchUserDetails(feed.uid, 'username')
     const currentUsername = useFetchUserDetails(auth?.currentUser?.uid, 'username')
-    const [likes] = useFetchFeed("likes", feed?.id, refresh)
-    const [comments] = useFetchFeed("comments", feed?.id, refresh)
+    const [likes] = useFetchFeed("likes", feed?.id)
+    const [comments] = useFetchFeed("comments", feed?.id)
     const [hearts, setHearts] = useState([]);
     const [showLikes, setShowLikes] = useState(false);
     const [showComments, setShowComments] = useState(false);
@@ -58,12 +58,17 @@ export default function SingleFeed({ feed, refresh, setRefresh }) {
     }, [likes])
 
     const deletePost = () => {
-        database.ref(`Feeds/${feed.id}`).remove().then(() => setRefresh(!refresh)).catch((e) => console.log(e));
+        database.ref(`Feeds/${feed.id}`).remove().then(() => {
+            setShowDelete(false)
+        }).catch((e) => console.log(e));
     }
 
     const handleLike = () => {
         if (like) {
-            database.ref(`Feeds/${feed.id}/likes/${auth?.currentUser?.uid}`).remove().then(() => setLike(false)).catch((e) => console.log(e));
+            database.ref(`Feeds/${feed.id}/likes/${auth?.currentUser?.uid}`).remove().then(() => {
+                setLike(false)
+                database.ref(`/Users/${feed?.uid}/notifications/${feed?.id}`).remove().catch((e) => console.log(e))
+            }).catch((e) => console.log(e));
         } else {
             database.ref(`Feeds/${feed.id}/likes/${auth?.currentUser?.uid}`).set({
                 uid: auth?.currentUser?.uid,
@@ -75,7 +80,6 @@ export default function SingleFeed({ feed, refresh, setRefresh }) {
                 }
             }).catch((e) => console.log(e));
         }
-        setRefresh(!refresh)
     }
 
     return (
@@ -105,12 +109,12 @@ export default function SingleFeed({ feed, refresh, setRefresh }) {
                     <div style={{ height: '50vh', overflowY: 'auto' }}>
                         {comments?.map((comment) => {
                             return (
-                                <FeedComment data={comment} refresh={refresh} setRefresh={setRefresh} />
+                                <FeedComment data={comment} />
                             )
                         })}
                     </div>
                     <br />
-                    <AddFeedComment feed={feed} refresh={refresh} setRefresh={setRefresh} />
+                    <AddFeedComment feed={feed} />
                 </Modal.Body>
             </Modal>
 

@@ -567,7 +567,7 @@ export default function SingleContentPage({ scrollTop }) {
               placeholder='Start typing here...'
             />
           </div>
-          <Button fullWidth color='warning' variant="contained" onClick={() => addFeed()}>Submit</Button>
+          <Button fullWidth color='warning' variant="contained" onClick={() => addFeed()}>Add Feed</Button>
         </Modal.Body>
       </Modal>
       <Snackbar

@@ -10,8 +10,7 @@ export default function Feed() {
 
     let data = useQuery();
     const id = data.get('id');
-    const [refresh, setRefresh] = useState(false)
-    const [feeds, loading] = useFetchFeed("feed", "", refresh)
+    const [feeds, loading] = useFetchFeed("feed", "")
 
     useEffect(() => {
         document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: "end", inline: "end", });
@@ -20,7 +19,7 @@ export default function Feed() {
     return (
         <div className='feed'>
             {!loading ? feeds?.map((feed) => {
-                return <SingleFeed feed={feed} refresh={refresh} setRefresh={setRefresh} />
+                return <SingleFeed feed={feed} />
             }) : <div className="loading">
                 <CircularProgress color='warning' />
             </div>}

@@ -5,16 +5,18 @@ import './style.css'
 import { auth, database } from '../../firebase'
 import { Link } from 'react-router-dom'
 
-export default function FeedComment({ data, refresh, setRefresh }) {
+export default function FeedComment({ data }) {
 
     const username = useFetchUserDetails(data?.uid, "username")
     const photo = useFetchUserDetails(data?.uid, "photo")
+
+    console.log(data)
 
     const removeComment = () => {
         database.ref(`Feeds/${data?.feedId}/comments/${data?.id}`)
             .remove()
             .then(() => {
-                setRefresh(!refresh)
+                database.ref(`/Users/${data?.feeduid}/notifications/${data?.id}`).remove().catch((e) => console.log(e))
             })
             .catch((e) => console.log(e))
     }

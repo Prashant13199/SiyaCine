@@ -149,9 +149,7 @@ export default function UserProfile({ scrollTop }) {
         connected: true,
         requested: false
       }).then(() => {
-        const notiId = makeid(10)
-        database.ref(`/Users/${uid}/notifications/${notiId}`).update({
-          notiId: notiId,
+        database.ref(`/Users/${uid}/notifications/${auth?.currentUser?.uid}`).update({
           timestamp: Date.now(),
           by: currentUsername,
           byuid: auth?.currentUser?.uid,
