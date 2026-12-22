@@ -60,8 +60,9 @@ export default function SingleCategory({ scrollTop }) {
       fetchData(category)
       setTv(true)
       setDatabaseData(true)
-    }
-    else {
+    } else if (category === 'christmas') {
+      fetchChristmas()
+    } else {
       fetch2()
       setDatabaseData(false)
       setPaginatedData([])
@@ -120,6 +121,20 @@ export default function SingleCategory({ scrollTop }) {
     try {
       const { data } = await axios.get(
         `https://api.themoviedb.org/3/${category}/${type}?api_key=${process.env.REACT_APP_API_KEY}&page=${page}&with_origin_country=IN&with_genres=${genreforURL}`
+      );
+      setContent(data.results);
+      setNumOfPages(data.total_pages);
+      setLoading(false)
+    }
+    catch (e) {
+      console.log(e)
+    }
+  }
+
+  const fetchChristmas = async () => {
+    try {
+      const { data } = await axios.get(
+        `https://api.themoviedb.org/3/discover/${type}?api_key=${process.env.REACT_APP_API_KEY}&page=${page}&&with_keywords=207317`
       );
       setContent(data.results);
       setNumOfPages(data.total_pages);

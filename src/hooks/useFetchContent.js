@@ -16,6 +16,8 @@ export default function useFetchContent(value, type) {
             fetchDataTrending()
         } else if (value === 'providers') {
             fetchProviders()
+        } else if (value === 'christmas') {
+            fetchChristmas()
         } else {
             fetchData()
         }
@@ -68,7 +70,7 @@ export default function useFetchContent(value, type) {
     const fetchProviders = async () => {
         try {
             const { data } = await axios.get(
-                `https://api.themoviedb.org/3//watch/${value}/${type}?api_key=${process.env.REACT_APP_API_KEY}&language=en-US&watch_region=IN`
+                `https://api.themoviedb.org/3/watch/${value}/${type}?api_key=${process.env.REACT_APP_API_KEY}&language=en-US&watch_region=IN`
             );
 
             setContent(data?.results);
@@ -77,5 +79,19 @@ export default function useFetchContent(value, type) {
             console.log(e)
         }
     };
+
+    const fetchChristmas = async () => {
+        try {
+            const { data } = await axios.get(
+                `https://api.themoviedb.org/3/discover/movie?api_key=${process.env.REACT_APP_API_KEY}&with_keywords=207317`
+            );
+
+            setContent(data?.results);
+        }
+        catch (e) {
+            console.log(e)
+        }
+    }
+
     return content
 }

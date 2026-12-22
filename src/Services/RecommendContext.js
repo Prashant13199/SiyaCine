@@ -15,7 +15,6 @@ export default function RecommendProvider(props) {
 
     const favourite = useFetchDBData(auth?.currentUser?.uid, 'favourites')
 
-    const nowplaying = useFetchContent('now_playing', 'movie')
     const topratedmovie = useFetchContent('top_rated', 'movie')
     const topratedtv = useFetchContent('top_rated', 'tv')
     const trendingMovie = useFetchContent('trending', 'movie')
@@ -24,6 +23,7 @@ export default function RecommendProvider(props) {
     const providersTV = useFetchContent('providers', 'tv')
     const genres = useFetchContent('genres', 'movie')
     const nowPlaying = useFetchContent('upcoming', 'movie')
+    const christmas = useFetchContent('christmas', 'movie')
 
     useEffect(() => {
         setNumber(getRandomInt(0, favourite?.length))
@@ -51,9 +51,9 @@ export default function RecommendProvider(props) {
     return (
         <RecommendContext.Provider
             value={{
-                recommendation, favouriteData, nowplaying,
+                recommendation, favouriteData,
                 topratedmovie, topratedtv, trendingMovie,
-                trendingTv, providersMovie, providersTV, genres, nowPlaying
+                trendingTv, providersMovie, providersTV, genres, nowPlaying, christmas
             }}>
             {props.children}
         </RecommendContext.Provider>

@@ -4,9 +4,7 @@ import Header from '../../Containers/Header';
 import { Link } from 'react-router-dom';
 import SingleContentScroll from '../../Components/SingleContentScroll';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
-import useFetchContent from '../../hooks/useFetchContent';
 import { auth } from '../../firebase'
-import axios from "axios";
 import Footer from '../../Containers/Footer'
 import { Helmet } from 'react-helmet';
 import useFetchDBData from '../../hooks/useFetchDBData';
@@ -19,9 +17,9 @@ import { RecommendContext } from '../../Services/RecommendContext';
 
 export default function Trending({ scrollTop }) {
 
-  const { recommendation, favouriteData, nowplaying,
+  const { recommendation, favouriteData,
     topratedmovie, topratedtv, trendingMovie,
-    trendingTv, providersMovie, providersTV, genres } = useContext(RecommendContext);
+    trendingTv, providersMovie, providersTV, genres, christmas } = useContext(RecommendContext);
 
   const watching = useFetchDBData(auth?.currentUser?.uid, 'watching')
   const dbGenres = useFetchDBData(auth?.currentUser?.uid, 'genres')
@@ -59,20 +57,16 @@ export default function Trending({ scrollTop }) {
             })}
           </div></>}
 
-        {nowplaying?.length !== 0 && <><br />
+        {(christmas?.length !== 0) && <><br />
           <div className='trending_flex'>
-            <div className='trending_title'>New Releases
-              <Link to={`/singlecategory/now_playing/movie/New Releases/$$/@@`} className="viewall">
-                <IconButton><ChevronRightIcon /></IconButton>
-              </Link>
-            </div>
+            <div className='trending_title'>Christmas Movie
+              <Link to={`/singlecategory/christmas/movie/Christmas Movie/$$/@@`} className="viewall"><IconButton><ChevronRightIcon /></IconButton></Link></div>
           </div>
-          <div className='trending_scroll' >
-            {nowplaying?.slice(0, 10)?.map((data, index) => {
+          <div className='trending_scroll'>
+            {christmas?.slice(0, 10)?.map((data, index) => {
               return <SingleContentScroll index={index} data={data} id={data.id} key={data?.id} type="movie" />
             })}
-          </div>
-        </>}
+          </div></>}
 
         <>
           <br />
@@ -141,7 +135,7 @@ export default function Trending({ scrollTop }) {
         {genres?.length !== 0 && <><br />
           <div className='trending_flex'>
             <div className='trending_title'>Your Next Watch
-              <Link to={`/movies?values=${JSON.stringify(dbGenres).replaceAll('&', ':')}&pageM=${1}`} className="viewall">
+              <Link to={`/movie?values=${JSON.stringify(dbGenres).replaceAll('&', ':')}&pageM=${1}`} className="viewall">
                 <IconButton><ChevronRightIcon /></IconButton>
               </Link>
             </div>

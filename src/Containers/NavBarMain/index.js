@@ -74,22 +74,8 @@ export default function NavBarMain({ top, scrollTop }) {
       setRouteName(location.pathname.split('/')[4])
     } else if (location.pathname?.includes('/singlecast')) {
       setRouteName(location.pathname.split('/')[3])
-    } else if (location.pathname?.includes('/Upcoming')) {
-      setRouteName('Upcoming')
-    } else if (location.pathname?.includes('/now_playing')) {
+    } else if (location.pathname?.includes('/singlecategory')) {
       setRouteName(location.pathname.split('/')[4])
-    } else if (location.pathname?.includes('/trending/movie')) {
-      setRouteName('Trending Movies')
-    } else if (location.pathname?.includes('/trending/tv')) {
-      setRouteName('Trending TV')
-    } else if (location.pathname?.includes('/top_rated/movie')) {
-      setRouteName('Top Rated Movies')
-    } else if (location.pathname?.includes('/top_rated/tv')) {
-      setRouteName('Top Rated TV')
-    } else if (location.pathname?.includes('/popular/movie')) {
-      setRouteName('Popular Movies')
-    } else if (location.pathname?.includes('/popular/tv')) {
-      setRouteName('Popular TV')
     } else if (location.pathname?.includes('/watchlist')) {
       setRouteName(location.pathname.split('/')[4])
     } else if (location.pathname?.includes('/watching')) {
@@ -98,12 +84,6 @@ export default function NavBarMain({ top, scrollTop }) {
       setRouteName(location.pathname.split('/')[4])
     } else if (location.pathname?.includes('/favourites')) {
       setRouteName(location.pathname.split('/')[4])
-    } else if (location.pathname?.includes('/discover/movie')) {
-      setRouteName('Indian Movies')
-    } else if (location.pathname?.includes('/discover/tv')) {
-      setRouteName('Indian TV')
-    } else if (location.pathname?.includes('/airing_today')) {
-      setRouteName('Airing Today')
     } else if (location.pathname?.includes('/provider')) {
       setRouteName(capitalizeWords(location.pathname.split('/')[4]))
     } else if (location.pathname?.includes('/language')) {
